@@ -1,0 +1,166 @@
+\section{Removing shifts using intervals}\label{sec:remove}
+
+Write $\|t\|$ for distance to the nearest integer and
+$\ee(t)=\exp(2\pi\mathrm i t)$. Our proof of
+Theorem~\ref{thm:common} uses a version of Theorem 4.1 of \cite{H}.
+We state the required information about its input explicitly.
+
+For $n\ge0$, $y\in\F^n$, let the left and right observations be
+\[
+  A_y(u)=\big(\varphi_\nu(u+\nu\cdot y)\big)_{\nu\in\{0,1\}^n},
+                   \qquad B_y(v).
+\]
+The right observation is arbitrary, even in its dependence on $y$.
+Take their log alphabet sizes bounded by $\mathcal M$ each, using
+the sum of the individual log alphabet sizes on the left.
+For $x\in\F$ write $P_y(x)$ for the joint law of the observations at
+$(u,x-u)$ for uniform $u$. For $0<\alpha\le1/4$, $\mathcal M\ge1/\alpha$,
+Lemma 3.2 of \cite{H} gives, for each $y$, a trigonometric polynomial
+vector $Q_y$ such that
+\begin{equation}\label{eq:smoothinput}
+       \E_x\norm{P_y(x)-Q_y(x)}_1\le\alpha,\qquad
+       \sum_\xi\norm{\widehat Q_y(\xi)}_1\le\exp(\mathcal M).
+\end{equation}
+Use normalized Fourier coefficients on $\F$ here.
+Write $\Gamma(y)$ for the union of the component frequency supports.
+We use the specific frequency guarantees in \cite{H} in
+Section~\ref{sec:box}.
+
+\begin{prop}[A common scale for moving letters]\label{prop:box}
+Let $0\le n\le d-2$, $d\ge3$, $m=\log\mathcal M\ge d\log d$, and
+$1/\mathcal M\le\alpha\le1/4$. For an absolute $C_0$ put
+\[
+                           H_0=\exp(C_0 m\log(2d)).
+\]
+If $\log p\ge H_0$, for any $g:\F^n\to[-1,1]$ there are an origin
+$o\in\F^n$ and positive integers $v,W$ with $vW\le p$, $W\ge p^{1/H_0}$,
+for which
+\begin{equation}\label{eq:boxscore}
+ \E_{i\in[W]^n}g_{v,W}(o+vi)\ge\E_y g(y)-\alpha,\qquad
+ g_{v,W}(y)=
+ \begin{cases}
+ g(y)&\|v\xi/p\|\le W^{-2}\ \ (\xi\in\Gamma(y)),\\
+ -1&\text{otherwise}.
+ \end{cases}
+\end{equation}
+For $n=0$ the averages are on the singleton empty tuple.
+\end{prop}
+
+We prove this in Section~\ref{sec:box}. Here we show how to restart
+the induction on shifts using ordinary intervals for both the root and
+the remaining shifts. This prevents repeated losses from masks imposed
+in earlier prime fields.
+
+\begin{proof}[Proof of Theorem~\ref{thm:common} assuming Proposition~\ref{prop:box}]
+Lemma 2.1 of \cite{H}, with error $\epsilon/2$, supplies a table
+predicting $F(x)$ in mean supremum norm for $x\in\F$, $h\in\F^s$
+independent and uniform. It reads letters at $x+\nu\cdot h$ for
+$0\ne\nu\in\{0,1\}^s$.
+
+Their individual log alphabet sizes are bounded by
+$R=\lceil32M/\epsilon^2\rceil^s a\log(16/\epsilon)$, so
+$\log(2R)\ll d\log Z$.
+
+Fix $\tau=\epsilon/(2(s+1))$ and take
+\[
+ m=C_1d(\log d+\log Z),\qquad\mathcal M=\exp m,\qquad
+ \alpha=\frac{\tau(8s)^{-s}}{1000s},\qquad K=4H_0.
+\]
+For $C_1$ large enough $\mathcal M$ dominates both
+$1/\alpha$ and $2^s(4^sR+2)$.
+
+We prove a payoff inequality for $0\le j\le s$.
+Let $\log p\ge K^{j+1}$, let $p/(8s)\le N,T\le p$,
+and let $D(x,h)$ be a table with finite output set, reading
+\[
+    \big(\phi_\nu(x+\nu\cdot h),\ \psi_\nu(\nu\cdot h)\big)
+                            _{0\ne\nu\in\{0,1\}^j}
+\]
+over $\F$ with each log alphabet size at most $4^{s-j}R$.
+For any payoff $u(x,\cdot)\in[0,1]$ let $O$ be the largest possible
+mean payoff of an output constant on each part of an ordinary
+progression partition of $[N]$ with minimum length $p^{1/K^{j+1}}$.
+For independent uniforms $x\in[N]$, $h\in[T]^j$ we claim
+\begin{equation}\label{eq:payoff}
+                       \E u(x,D(x,h))\le O+j\tau.
+\end{equation}
+For $j=0$ take the entire interval as one part.
+
+Suppose \eqref{eq:payoff} fails. Set $n=j-1$, $h=(y,t)$,
+$r=T/p$ and $c=O+(j-1)\tau<1$. Use
+\[
+  g(y)=\1_{[T]^n}(y)\E_{x\in[N],\,t\in\F}
+                \1_{[T]}(t)\big(u(x,D(x,y,t))-c\big).
+\]
+The full mean exceeds $\tau r^j$. The letters with last bit zero are
+stationary in $t$. For the others take
+\[
+  A_y(w)=(\phi_{(\nu,1)}(w+\nu\cdot y))_\nu,\qquad
+  B_y(w)=(\1_{[T]}(-w),(\psi_{(\nu,1)}(-w+\nu\cdot y))_\nu).
+\]
+Their values at $x+t,-t$ give all the moving letters and the mask.
+The budgets are at most $\mathcal M$.
+
+Use \eqref{eq:boxscore} to get $o+v[W]^n$ with mean score
+exceeding $\tau r^j-\alpha$, and put
+\[
+                    V=\left\lfloor\frac{W\tau(8s)^{-s}}{16s}
+                              \right\rfloor.
+\]
+Then $vV\le N$, $V\ge W^{1/2}$ and $\log W\ge4\mathcal M$
+by the initial size bound and $j\ge1$.
+In one coordinate the preimage of $[T]$ among the $W$ indices
+is a union of at most two intervals, since $vW\le p$.
+Cut these intervals into pieces of length $V$ and a shorter remainder.
+The proportion lost to remainders is at most $2nV/W\le\tau r^j/8$.
+The score is nonpositive outside the preimage. Hence some subbox
+$o'+v[V]^n$ inside $[T]^n$ has mean score greater than $\tau r^j/2$.
+For $n=0$ keep the empty index.
+
+Partition $[N]$ by residues modulo $v$ into progressions $I$
+of lengths in $[V,2V)$. This is possible since $vV\le N$.
+Choose $I$ proportionally to its size, then $x,z$ independently
+uniform in $I$. Replace $x$ by $z$ in just the moving letters,
+calling the result $D'$. On every good row of \eqref{eq:boxscore}
+the change in the centred payoff with its $t$-mask, averaged
+over $I,x,z,t$, is bounded by
+\[
+                2(p/N)\alpha+2\pi\exp(\mathcal M)/W
+                                    <\tau r^j/4 .
+\]
+Indeed both root marginals are uniform on $[N]$, so the errors from
+\eqref{eq:smoothinput} give the first term. Since $x-z$ is a multiple
+of $v$ by fewer than $W$ steps, the change of the trigonometric
+polynomials gives the second term. On other rows the frozen payoff
+is at least $-1$. Thus with $i$ uniform in $[V]^n$ and $t$ uniform
+in $[T]$, removing the mask by dividing by $r$ gives
+\[
+                \E_{I,x,z,i,t} u(x,D'(x,z,o'+vi,t))>c.
+\]
+
+Fix $I,z,t$. Write $x=x_I+vb$ for $b\in[|I|]$ and choose a
+prime $2jV<p'<4jV$. We have a new table with $j-1$ shifts.
+For nonzero $\nu\in\{0,1\}^n$ the new root letter at $b+\nu\cdot i$
+gives the old root letter at $(\nu,0)$. The new pure shift letter at
+$\nu\cdot i$ gives the old pure shift letter at $(\nu,0)$ and
+both old letters at $(\nu,1)$, using the fixed $z,t$.
+
+The remaining moving pair at $\nu=0$ is constant. All sums of the
+new indices are below $(j+1)V\le2jV$, so they can be read over
+$\mathbb F_{p'}$ with no wrap. The maximum log alphabet size grows
+by a factor of at most three.
+
+Since $\log p'\ge\log V\ge(\log p)/K$ and $V,|I|\ge p'/(8s)$,
+the induction hypothesis applies. Its minimum length is sufficient
+since $p'^{1/K^j}\ge p^{1/K^{j+1}}$. The frozen mean on $I$ is
+at most the best local payoff plus $(j-1)\tau$. The local problems
+use the same output set and the payoff pulled back from $I$. Their
+optimal partitions combine to give an admissible partition of $[N]$.
+Averaging yields at most $O+(j-1)\tau=c$, a contradiction.
+
+Apply \eqref{eq:payoff} to the initial prediction table with $j=s$,
+$N=T=p$ and $u(x,y)=1-\norm{F(x)-y}_\infty$. The total error is
+at most $\epsilon/2+s\tau\le\epsilon$. Since
+$\log(K^{s+1})=O(dm\log(2d))=O(\ccost{d}(\log d+\log Z))$,
+\eqref{eq:loss} covers both the initial size and the final length.
+\end{proof}

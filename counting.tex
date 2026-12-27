@@ -1,0 +1,359 @@
+\section{From common approximation to progressions}\label{sec:counts}
+
+We prove a density increment at a cost proportional to the logarithm
+of the gain in density. The main issue is the dependence on a small
+starting density $\delta$. If each small gain is proved by approximating
+$k$-fold products to accuracy $\delta^k$, that accuracy must be paid
+for many times. We use functions of mean one with increasing upper
+bounds, and approximate successive differences at separate precisions.
+A second set of approximations handles gains close to one.
+
+\subsection{Restriction to a parent progression}
+
+Fix $k\ge3$, a length $n$ and a prime $4n<p<8n$. For each $s\ge1$
+use the following tests on $[n]$,
+\begin{equation}\label{eq:tests}
+ F(z)=\E_{d\in\F}v(d)\prod_{r=1}^{h}u_r(z+\lambda_r d),
+ \qquad 0\le h\le s,\quad 1\le|\lambda_r|\le k .
+\end{equation}
+The functions on $\F$ are real of absolute value at most one and
+the slopes are integers. The tests include their negatives.
+
+\begin{lemma}\label{lem:restrict}
+Take $0<\xi\le1/4$ and put
+\[
+ H=\exp(C (s+2)^2\log(2s+4)\log(2ks/\xi)).
+\]
+If $P=x_0+\sigma[U]\subseteq[n]$ is an ordinary progression with
+$\log U\ge H$, any finite convex combination of the tests has an
+approximation, constant on a partition of $P$ into subprogressions
+of lengths at least $U^{1/H}$, with mean absolute error at most $\xi$.
+\end{lemma}
+
+\begin{proof}
+Take $D=\lfloor U/(2k)\rfloor$ and a prime $4U<p'<8U$.
+On $z=x_0+\sigma y$ average instead over $d=d_0+\sigma e$ for
+independent uniform $d_0\in\F$, $e\in[D]$. At fixed $d_0$ each
+argument is $x_0+\lambda_r d_0+\sigma(y+\lambda_r e)$.
+All integers $y+\lambda_r e$ lie in $[-U/2,3U/2]$ and so can be
+read without ambiguity in $\mathbb F_{p'}$. Absorb the fixed affine
+transformations into new functions. Including the step mask $\1_{[D]}$
+we have a convex combination of tests in that smaller field, times
+$p'/D\le32k$.
+
+Set $\eta=\xi/(10^5 k)$. Before restoring the factor, approximate
+the combination in mean absolute error $\eta$ on $[U]$ by an average
+of $\lceil4/\eta^2\rceil$ sampled tests. This follows from the
+variance at each point. Pad by ones and round the factors in $[-1,1]$
+to within $\eta/(s+1)$ at additional cost at most $\eta$.
+Use an independent hidden field variable for each sample and group
+the letters at each slot across the samples, with one further group
+for their step factors. In every group a shift $w$ of the root can
+be compensated by changing the corresponding hidden variables by
+$-w/\lambda_r$, or by zero for a step factor.
+Thus after rescaling the average to $[0,1]$,
+Theorem~\ref{thm:common} applies with $s+1$ observations, one output,
+accuracy $\eta$ and log alphabet budget
+$O(\eta^{-2}s\log(4s/\eta))$. Its length parameter fits within $H$.
+
+We use the interval version given by the proof of that theorem.
+The predictor there has mean error at most $\eta/2$ on the field,
+hence at most $4\eta$ on $[U]$. Apply \eqref{eq:payoff} below with
+root length $U$ and full shift length $p'$, using one minus the
+absolute error as payoff. Here $U\ge p'/8$, so the interval
+hypothesis holds. The resulting error is at most $5\eta$ on $[U]$.
+Undo both rescalings and add the previous errors. The result is less
+than $\xi$.
+\end{proof}
+
+\subsection{The alternatives at one length}
+
+Let $B\subseteq[n]$ have density $\delta>0$, and suppose it contains
+no moving $k$-term progression. Write $f=\1_B/\delta$,
+$K=\min(2,1/\delta)$, $u=k(1-1/K)$. For $n\ge2k$ disjoint
+$k$-blocks give $1/2\le u\le k/2$.
+
+Use the following two finite lists of parameters.
+\begin{itemize}
+\item Let $\omega=1/200$, $a_i=2^i\omega$ for $0\le i\le I$,
+where $a_I$ is the last term strictly below $u$. Set $a_{I+1}=u$.
+For $0\le i\le I$ use
+\begin{equation}\label{eq:lowcost}
+ \begin{gathered}
+ b_i=\max(1,a_i),\quad L_i=b_i\log(2k/b_i),\quad
+ G_i=\ccost{b_i}L_i,\quad \theta_i=(a_{i+1}-a_i)/k,\\
+ m_i=2\lceil100 b_i\rceil,\quad
+ s_i=\lceil4000b_i\rceil+10,\qquad \xi_i=\exp(-C_0L_i).
+ \end{gathered}
+\end{equation}
+\item Set $K_0=K$ and $K_{j+1}=\min(K_j^2,1/\delta)$ until
+$K_J=1/\delta$. Thus $J=0$ for $\delta\ge1/2$.
+For $0\le j<J$ put
+\[
+         G'_j=\wcost{k}\log K_j,\qquad
+         s'_j=k+1,\qquad \xi'_j=K_j^{-C_0 k}.
+\]
+\end{itemize}
+Fix $C_0$ sufficiently large. Let $G$ be the largest cost $G_i$ or
+$G'_j$. We claim that if $\log\log n\ge C_1 G$, some ordinary
+progression $P\subseteq[n]$ satisfies at least one row of
+\begin{equation}\label{eq:increment}
+ \begin{array}{c|c|c}
+   &\E_P f&\log\log |P|\\ \hline
+ 0\le i\le I&>1+Ka_i/k&\ge\log\log n-C_2G_i\\
+ 0\le j<J&>K_j&\ge\log\log n-C_2G'_j .
+ \end{array}
+\end{equation}
+The constants are chosen in the order $C_0,C_2,C_1$.
+
+\subsection{Placing all weights together}
+
+Assume \eqref{eq:increment} fails. We show there are functions on
+$[n]$ satisfying
+\begin{equation}\label{eq:feasible}
+\begin{gathered}
+  0\le f_j\le K_j,\quad \E f_j=1\quad(0\le j\le J),\qquad f_J=f,\\
+  g_i\ge0,\quad \E g_i=\theta_i,\qquad
+  \sum_{i=0}^I g_i\le1-f_0/K.
+\end{gathered}
+\end{equation}
+We require simultaneously the bounds
+\begin{equation}\label{eq:manytests}
+\begin{aligned}
+ \left|\E (g_i-\theta_i)F\right|&\le \xi_i
+   && (F\text{ as in \eqref{eq:tests} with }s_i),\\
+ \left|\E (f_{j+1}-f_j)F\right|&\le \xi'_j
+   && (F\text{ as in \eqref{eq:tests} with }s'_j).
+\end{aligned}
+\end{equation}
+All these outer means use $[n]$.
+
+First fix one convex combination of the tests for each row index,
+absorbing signs in the tests. Make nested partitions by applying
+Lemma~\ref{lem:restrict} separately on each current part, first in
+increasing $i$ and then in increasing $j$. Use errors $\xi_i$ and
+$\xi'_j/K_{j+1}$ respectively. Each refinement costs at most
+$O_{C_0}(G_i)$ or $O_{C_0}(G'_j)$ in the double logarithm of length.
+In fact $L_i\ge\log(2k)$, $\log K_{j+1}\le2\log K_j$, and
+\begin{equation}\label{eq:geom}
+ \sum_{r\le i}m_r\le4000b_i,\qquad
+ \sum_{r\le i}L_r\ll L_i,\qquad
+ \sum_{r\le i}G_r\ll G_i.
+\end{equation}
+These follow by geometric summation, with at most eight initial
+$b_r=1$. The later costs $G'_j$ double at each step and, when
+present, start at $\wcost{k}\log 2\gg G_I$.
+Thus each depth meets the length threshold in the corresponding
+row of \eqref{eq:increment}. The initial size pays also for every
+application of the lemma.
+
+For either list, depth refers to the partition just after the
+indicated refinement, with all previous refinements kept.
+On the parts of depth $j$ in the second list let $f_j$ be the
+conditional mean of $f$, keeping $f_J=f$. Failure of the second
+row of \eqref{eq:increment} gives the caps. Consecutive functions
+have equal mean on every coarser part and differ by at most
+$K_{j+1}$. This proves the desired bound against the chosen
+combination at $j$ by partwise cancellation.
+
+On each part of depth $i$ in the first list, $1-f_0/K$ has mean at
+least $(u-a_i)/k=\sum_{r=i}^I\theta_r$, since the mean of $f_0$
+is that of $f$ there. Assign the $g_i$ in decreasing order of $i$.
+On each part use remaining capacity under $1-f_0/K$ to give $g_i$
+mean $\theta_i$. This is feasible since every later weight already
+has its required mean there. Partwise cancellation gives the
+desired bound against the combination at $i$.
+
+Finally the conditions \eqref{eq:feasible} define a compact convex
+polytope. For any probability on a finite list of signed constraints
+in \eqref{eq:manytests}, group the tests by row index. The preceding
+construction makes the weighted sum of discrepancies minus their own
+tolerances nonpositive. Finite minimax gives one feasible choice for
+the whole finite list. Compactness gives \eqref{eq:manytests}.
+Only the functions are required to work for all tests. The partitions
+used to construct them may depend on the combinations.
+
+\subsection{Comparing progression counts}
+
+Sample independently and uniformly $x\in[\lfloor n/2\rfloor]$ and
+$1\le d\le\lfloor n/(2k)\rfloor$. Put $Y_h=x+hd$ for $1\le h\le k$
+and $\Lambda(v)=\E\prod_{h=1}^k v(Y_h)$.
+At a pivot $z=Y_h$, the other slots and the mask on $x$ have
+nonzero slopes of absolute value at most $k$. The mask on $d$ goes
+into $v$ in \eqref{eq:tests}. There is no wrap on the specified
+ranges, and the normalization lost in invoking \eqref{eq:manytests}
+is
+\[
+            \frac{np}{\lfloor n/2\rfloor\lfloor n/(2k)\rfloor}
+                  \le100 k .
+\]
+Dividing each nonpivot factor by its cap, we therefore get
+\begin{equation}\label{eq:telescope}
+ |\Lambda(f)-\Lambda(f_0)|
+ \le100 k^2\sum_{j<J} K_{j+1}^{k-1}\xi'_j
+ \le 1/100
+\end{equation}
+by replacing slots successively, since $K_j=2^{2^j}$ for $j<J$.
+
+It remains to bound $\Lambda(f_0)$ below. Conditional on $x,d$, make
+independent choices at the $k$ sites. At $Y_h$ choose one mark $i$
+with probability $g_i(Y_h)$, a residual mark with probability
+$w(Y_h)$ where $w=1-f_0/K-\sum_i g_i$, or no mark with probability
+$f_0(Y_h)/K$. Write $Z_i,Z_*$ for the counts of the respective
+marks. We have
+\[
+       \E_{[n]}w=\omega/k,\qquad \E Z_*\le3\omega,
+       \qquad \PP(\text{no marks})=K^{-k}\Lambda(f_0),
+\]
+since each $Y_h$ has point masses at most $3/n$.
+
+For integer counts $z\ge0$ use the even Bonferroni polynomials
+\[
+ U_i(z)=\sum_{r=0}^{m_i}(-1)^r\binom zr,\qquad
+ D_i(z)=\binom z{m_i}.
+\]
+They satisfy $\1_{\{z=0\}}\le U_i(z)\le\1_{\{z=0\}}+D_i(z)$
+by the alternating binomial identity. Put
+$U=\prod_iU_i(Z_i)$, $V_j=D_j(Z_j)\prod_{i\ne j}U_i(Z_i)$.
+Thus pointwise
+\begin{equation}\label{eq:none}
+           \1_{\{\text{no marks}\}}\ \ge\ U-\sum_j V_j-Z_*U.
+\end{equation}
+Indeed a positive $Z_j$ makes $V_j\ge U$, and a positive residual
+count gives $Z_*U\ge U$.
+
+\paragraph{Independent comparison.}
+For a subset $H$ of the first list of indices, take $v\le k$
+independent trials with mutually exclusive probabilities $\theta_i$
+for $i\in H$ and remaining probability $p_H=1-\sum_{i\in H}\theta_i$.
+For the full index set $\mathcal I$ write
+$p_*=p_{\mathcal I}=1/K+\omega/k\ge1/2$.
+In this model, with products restricted to $H$ and $j\in H$,
+\begin{equation}\label{eq:ind}
+ p_H^v\le\E_{H,v} U\le2p_H^v,\qquad
+ \E_{H,v} V_j\le2\epsilon_j p_H^v,\qquad
+ \epsilon_i=e^{2a_i}(2\ee a_i/m_i)^{m_i}.
+\end{equation}
+In fact $\sum_i\epsilon_i<10^{-4}$ since $m_i\ge200 b_i$ and the
+$a_i$ double. For the upper bounds expand using
+$U_i\le\1_{\{Z_i=0\}}+D_i$.
+Choosing $D_i$ on $S\subseteq H$, with $h=\sum_{i\in S}m_i\le v$,
+contributes
+\[
+        \frac{v!}{(v-h)!}
+          \left(\prod_{i\in S}\frac{\theta_i^{m_i}}{m_i!}\right)
+             \left(p_H+\sum_{i\in S}\theta_i\right)^{v-h}
+       \le p_H^v\prod_{i\in S}\epsilon_i .
+\]
+This counts disjoint chosen positions, using $v\theta_i\le a_i$
+and $p_H\ge1/2$. For $h>v$ the term vanishes.
+Sum over $S$, requiring $j\in S$ for the second bound.
+The lower bound is the probability of no mark.
+
+\paragraph{Keeping the signed sums.}
+We compare
+\begin{equation}\label{eq:three}
+ \begin{array}{c|c}
+ \text{actual quantity}&\text{comparison}\\ \hline
+ \E U &\E_{\mathcal I,k} U\\
+ \E V_j &\E_{\mathcal I,k} V_j\\
+ \E (Z_* U)&(\E Z_*)\E_{\mathcal I,k-1} U .
+ \end{array}
+\end{equation}
+The sum of the absolute errors, including all $j$ in the middle row,
+is at most $p_*^k/100$.
+
+To see this expand each binomial moment by selecting subsets of
+slots. Only disjoint subsets survive since the marks are mutually
+exclusive. In the last row reserve one additional slot for $w$.
+Conditional independence leaves products of the corresponding
+functions on the indicated slots. Replace $g_i$ by $\theta_i$ in
+decreasing order of $i$, retaining disjointness throughout.
+
+At index $i$ fix all chosen subsets through $i$ and the residual
+slot if present. Say these use $h$ positions. Sum \emph{with signs}
+over the already replaced indices $H=\{i+1,\ldots,I\}$.
+Their coefficient, up to sign, is exactly the independent expectation
+of $U$ or $V_j$ restricted to $H$ on $k-h$ trials, by the same
+expansion. If $j\le i$ the $D_j$ just restricts a fixed subset to
+its top cardinality. Thus by \eqref{eq:ind} the absolute coefficient is
+\[
+  \le2p_H^{k-h}
+   \le 2p_*^k\,2^h\exp\Big(2\sum_{r\le i}a_r\Big)
+   \le p_*^k\exp(O(b_i)),
+\]
+as $h\le1+\sum_{r\le i}m_r$. This keeps the small probability $p_*^k$
+even at indices with low precision.
+
+The number of choices fixed at this stage is at most
+\[
+          k\prod_{r\le i}\sum_{l=0}^{m_r}\binom kl
+                        \le\exp(O(L_i)).
+\]
+Indeed for $m_r\le k$ use $(\ee k/m_r)^{m_r}$ for that sum, and
+otherwise $2^k\le\exp(O(b_r))$, followed by \eqref{eq:geom}.
+Each of at most $k$ pivots for a fixed choice costs at most
+$100 k\xi_i$ by \eqref{eq:manytests}, since all the other factors,
+including a possible $w$ and the start mask, fit within $s_i$.
+The loss at index $i$ is at most $p_*^k\exp(O(L_i))\xi_i$ with
+an implicit constant independent of $C_0$.
+The expressions after all replacements are exactly the comparison
+column of \eqref{eq:three}. Since $I=O(\log(2k))$ and
+$L_i\ge\log(2k)$, taking $C_0$ sufficiently large proves the error
+bound, including the sum over $j$.
+
+Combining \eqref{eq:none}--\eqref{eq:three} now gives
+\[
+ K^{-k}\Lambda(f_0)\ge
+ p_*^k\left(1-\frac1{100}-2\sum_i\epsilon_i-
+                         \frac{6\omega}{p_*}\right)\ge0.9p_*^k.
+\]
+Thus $\Lambda(f_0)\ge0.9$. By \eqref{eq:telescope}, $\Lambda(f)>0$,
+a contradiction. This proves \eqref{eq:increment}.
+
+\subsection{Paying for the increments}
+
+Pull back each denser progression by its index map. If the new
+density is $\delta'$, the cost in $\log\log n$ in either row of
+\eqref{eq:increment} is $O(\wcost{k}\log(\delta'/\delta))$.
+Indeed in the first row $\log(1+Ka_i/k)\ge a_i/(2k)$ and
+\[
+      \wcost{b_i}\log(2k/b_i)\ll \ccost{k}a_i
+\]
+by $b_i\le a_i/\omega$ and boundedness of
+$x^2\log(2/x)$ on $(0,1]$. In the second row use the
+definition of $G'_j$ directly. Starting at density at least $1/r$,
+$r\ge2$, the total logarithmic gain is at most $\log r$.
+Each required size $C_1G$ is itself $O(\wcost{k}\log r)$.
+For fixed $k$ the logarithmic gains are bounded below by a positive constant, so
+a sufficiently large constant in the density bound forces a
+contradiction after finitely many steps.
+
+If the initial complement has density at most $t/k$ for
+$1\le t\le k/2$, there is only the first row. Now $K=1/\delta$
+and the scaled complement density $u=k(1-\delta)$ drops by more
+than $a_i$. Hence the sum of the chosen $a_i$ is at most $t$.
+By monotonicity of $\ccost{x}\log(2k/x)$ on $[1,k/2]$,
+\[
+    G_i\le\omega^{-1}a_i \ccost{t}\log(2k/t).
+\]
+Every required size and the total cost are therefore
+$O(\wcost{t}\log(2k/t))$. As before this suffices, since the
+disjoint blocks force $u\ge1/2$ at all surviving lengths.
+
+\subsection{Several target lengths}
+
+For $3\le k_1\le\cdots\le k_r$ let $W_{\rm list}(k_1,\ldots,k_r)$ denote the
+threshold with target $k_i$ in colour $i$. We obtain
+\begin{equation}\label{eq:unequal}
+ \log\log W_{\rm list}(k_1,\ldots,k_r)
+    \ll\max_{i<r}\ \wcost{k_i}
+          \log\left(\frac{2(r-i)k_r}{k_{r-1}}\right).
+\end{equation}
+Indeed put $t=k_{r-1}/2$. At a sufficiently large multiple of this
+bound the density result forces every colour $i<r$ avoiding its
+target to have density below $t/(2(r-i)^2 k_r)$.
+Their sum is less than $t/k_r$ since $\sum_{j\ge1}j^{-2}<2$.
+The estimate for a small complement applies to the last colour.
+Specializing to two lengths or to equal lengths proves the
+remaining assertions of Theorem~\ref{thm:main}.

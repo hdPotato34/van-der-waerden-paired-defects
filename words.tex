@@ -1,0 +1,277 @@
+\section{Progression traces and discrepancy}\label{sec:words}
+
+Throughout this section $q\ge3$. We deduce the quantitative statements
+of Theorem~\ref{thm:traceintro} using Theorem~\ref{thm:common}.
+The absolute size comparison will use only the lower bound
+\eqref{eq:lower}.
+
+\subsection{One choice of means for all short tests}
+
+Here is a useful minimax consequence of Theorem~\ref{thm:common}.
+Let $a:[p]\to[-1,1]$. Suppose the means of $a$ on every ordinary
+progression of length at least $L\ge2$ lie in a closed interval
+$I\subseteq[-1,1]$. Use tests
+\[
+             F(y)=\E_{u\in U}T(Y_1(y,u),\ldots,Y_s(y,u))
+\]
+with $|T|\le1$, the compensation hypothesis of
+Theorem~\ref{thm:common} and total log alphabet at most $M$.
+The group and observations may depend on the test.
+
+\begin{lemma}\label{lem:minimax}
+Take $0<\xi\le1/2$, $B=\lceil16/\xi^2\rceil$.
+Use the parameter $H$ of Theorem~\ref{thm:common} with $s$ groups,
+one output, budget $BM$, and error $\xi/2$.
+If $\log p\ge H\max(1,\log L)$ there is one function
+$m_a:[p]\to I$ such that
+\[
+                  |\E_y(a(y)-m_a(y))F(y)|\le3\xi
+\]
+for every such test.
+\end{lemma}
+
+\begin{proof}
+Allow negatives as tests. A finite convex combination $G$ of the
+tests has an empirical approximation $G_0$ by an average of $B$
+of them with $\|G-G_0\|_1\le1/\sqrt B\le\xi/4$ in normalized measure,
+by independent sampling and the mean square bound.
+Use the product of their groups and bundle input number $i$ of all
+tests into a single observation. Its compensation can be chosen
+separately in each component, so $(1+G_0)/2$ fits the theorem.
+
+Choose $m$ equal to the mean of $a$ on each part of the partition,
+which belongs to $I$ by the length condition. Orthogonality to the
+constant on each part gives
+$|\E(a-m)G|\le2(\xi+\xi/4)$.
+For any finite family of tests, finite minimax on the tests and all
+such partitions gives a convex combination of the corresponding $m$'s
+which works for every test in the family. Compactness in $I^p$ gives
+the assertion for the full family.
+\end{proof}
+
+Take $1\le k\le q/2$, $R=100q$ and suppose
+\begin{equation}\label{eq:tracesize}
+                   \log\log N\ge C \wcost{k}\log q.
+\end{equation}
+Extend each word on $[N]$ to $[p]$ for $4N<p<8N$ prime by consecutive
+copies, truncating the last. In an ordinary progression of length at
+least $L=q^4$, splitting at the copy boundaries and into successive
+blocks of $q$ terms leaves at most $8q$ terms uncovered. Thus for a
+passing word of bits we can take
+$I=[1/(2q),1-1/(2q)]$. For a signing $a$ we can take
+\[
+        I=[-1,1]\cap[-\rho_a,\rho_a],\qquad
+        \rho_a=D_q(a)/q+8/q^3 .
+\]
+Use Lemma~\ref{lem:minimax} with
+$\xi=R^{-60k}$, $s=2k+1$ and $M=(2k+2)\log(4/\xi)$.
+Here $\log H\ll \wcost{k}\log q$, so \eqref{eq:tracesize} suffices.
+Fix the resulting means for every word to be used.
+
+For a given list $a_i$, $i\in[q]$, sample $t,d$ independently with
+\[
+       t\in[\lfloor N/2\rfloor],\qquad
+       1\le d\le\lfloor N/(2q)\rfloor,\qquad y_i=t+(i+1)d,
+\]
+using uniform distributions. All $y_i$ lie in $[N]$.
+The observed vector $X$ has entries $a_i(y_i)$. The model vector
+$X'$ has conditionally independent entries of the same type
+(bits or signs) with respective means $m_{a_i}(y_i)$ given $t,d$.
+
+\begin{lemma}\label{lem:prod}
+For every $J\subseteq[q]$ of size at most $2k$,
+\[
+   \E_d\left|\E\left[\prod_{i\in J} X_i-\prod_{i\in J} X'_i
+                        \,\middle|\,d\right]\right|\le R^{-40k}.
+\]
+For any $R^{3k}$ prescribed lists, except on at most an $R^{-15k}$
+fraction of the steps, all the conditional differences have absolute
+value at most $R^{-20k}$ simultaneously.
+\end{lemma}
+
+\begin{proof}
+Weight the difference by any function of $d$ of absolute value at most
+one, in particular its conditional sign. Express both averages as
+field averages with the two range indicators, incorporating the weight
+in the one on $d$. Their normalizing density is at least $R^{-2}$.
+Telescope the replacement of the factors one at a time. With $y=y_i$
+the slot being replaced and $u=d$, every other factor, including the
+two restrictions, depends on $d$ alone or on $y+\lambda d$
+with $\lambda\ne0$. Each admits compensation by a translation of $d$.
+
+Round these at most $2k+1$ factors in $[-1,1]$ to error $\xi$
+using at most $4/\xi$ values per factor. The product costs at most
+$(2k+1)\xi$ in sup norm. Lemma~\ref{lem:minimax} bounds the resulting
+correlation by $3\xi$ per slot. Hence the total error after
+normalization is at most $2k R^2(3+2(2k+1))\xi\le R^{-40k}$.
+Markov's inequality and a union bound over at most $R^{2k}$ subsets
+per list prove the second assertion.
+\end{proof}
+
+\subsection{Recovery of multilinear polynomials}
+
+Use passing bit words in all slots. Let $P$ be a multilinear polynomial
+of degree at most $k$ normalized so that its largest absolute monomial
+coefficient is one. Given $t,d$, write $P$ in the products of
+$X'_i-m_{a_i}(y_i)$ over subsets of size at most $k$. At least one
+coefficient in this expansion is at least $R^{-k}$ in absolute value,
+since re-expansion gives each original coefficient as a sum of at most
+$R^k$ terms with multipliers bounded by one.
+The centered products are orthogonal under the conditional law and
+each individual variance is at least $1/(4q)$. Consequently
+\[
+       \E[P(X')^2\mid t,d]\ge R^{-2k}(4q)^{-k}\ge R^{-3k}.
+\]
+After reducing squares of bits the coefficient sum in absolute value
+for $P^2$ is at most $R^{2k}$. On every step allowed by the last
+assertion of Lemma~\ref{lem:prod},
+$\E[P(X)^2\mid d]\ge R^{-3k}/2$.
+
+As $|P|\le R^k$, at least an $R^{-6k}$ fraction of these starts
+on each such step give $|P(X)|\ge R^{-10k}$. Overall this gives at
+least $R^{-10k}N^2$ progressions, uniformly for each polynomial.
+Thus the retained traces determine all such polynomials after any
+allowed deletion. For even $k$, use just the products of an even
+number of factors $2X_i-1$, which are invariant under complement.
+Their linear independence forces the claimed number of classes since
+$\sum_{0\le j\le k,\ j\ {\rm even}}\binom qj=\sum_{j=0}^k\binom{q-1}j$.
+This proves the first claim of Theorem~\ref{thm:traceintro} on choosing
+$b$ small enough for \eqref{eq:tracesize}.
+
+\subsection{Absolute sums of signs}
+
+Assume $k\to\infty$, $k\le q^{1/4}$. Consider independent signs of
+means $\nu_i$ with $|\nu_i|\le \rho=4\sqrt{k/q}$. Write $S$ for
+their sum. We first compare its law to the law under fair signs.
+At $x=2r-q$ their likelihood ratio is
+\[
+       L_r=\prod_i(1-\nu_i)\binom qr^{-1}
+                    \sum_{|I|=r}\prod_{i\in I}v_i,\qquad
+        v_i=\frac{1+\nu_i}{1-\nu_i}.
+\]
+With $\bar v=q^{-1}\sum_i v_i$, we have
+$L_{r+1}/L_r=\bar v+O(\rho^2)$ uniformly for $r<q$.
+
+Indeed, the ratio is the expected average of the $v_i$ outside
+an $r$-set chosen with weights proportional to $\prod_{i\in I}v_i$.
+Transposing two indices shows their exclusion probabilities have ratio
+$1+O(\rho)$. The weights in the expected average thus differ from
+$1/q$ by $O(\rho/q)$ each. Subtracting $\bar v$ before summing
+the differences gives the claimed error.
+
+Set $r_0=\lfloor q/2\rfloor$, $\lambda=\tfrac12\log\bar v$ and
+$A=L_{r_0}\exp(-\lambda(2r_0-q))$. Iteration gives
+\[
+                 L_r=A\exp\big(\lambda x+O(\rho^2(|x|+1))\big).
+\]
+The arithmetic-geometric mean inequality in $L_{r_0}$ gives
+\[
+  \log L_{r_0}\ge\sum_i\log(1-\nu_i)+(r_0/q)\sum_i\log v_i
+\ge-O(q\rho^2+\rho),
+\]
+so $A\ge\exp(-O(k))$.
+Put $\delta=k^{-1/8}$ and $B=k^{1/8}\sqrt{qk}$.
+On $|x|\le B$ the error in the exponent is $O(k^{13/8}/\sqrt q)
+=o(\delta)$. Thus
+\begin{equation}\label{eq:cosh}
+             \tfrac12(L_r+L_{q-r})=A\cosh(\lambda x)(1+o(\delta)).
+\end{equation}
+All these estimates are uniform in the means.
+
+Use $E_j$ for the sum of all products of $j$ distinct signs divided
+by $\sqrt{\binom qj}$. These are orthonormal for fair signs, whose
+expectation is denoted by $\E_0$. Take $\ell=\lfloor\sqrt{k}\rfloor$,
+\[
+      P=\ell^{-1/2}\sum_{j=0}^{\ell-1} E_{k-1-2j},\qquad
+      T=(2-\delta)\sqrt{qk},\qquad Q=(S^2-T^2)P^2.
+\]
+The polynomial $Q$ is even as a function of $S$. Multiplication gives
+\[
+      SE_i=\sqrt{(i+1)(q-i)}E_{i+1}+\sqrt{i(q-i+1)}E_{i-1}.
+\]
+There are $\ell-1$ interior coefficients in $SP$, each receiving
+two contributions $(1+O(k^{-1/2}+k/q))\sqrt{qk/\ell}$.
+Each of the two shifts has operator norm $O(\sqrt{qk})$ on degrees
+up to $k$. Applying the recurrence once and twice yields
+\[
+ \E_0 S^2P^2\ge (4-O(k^{-1/2}+k/q))qk,\qquad
+ \E_0 S^4P^2=O((qk)^2).
+\]
+Discarding $|S|>B$ costs at most $\E_0 S^4P^2/B^2=O(k^{-1/4}qk)$.
+Therefore $\E_0 \1_{\{|S|\le B\}}Q\ge2\delta qk$ and
+$\E_0|Q|=O(qk)$.
+
+Now use \eqref{eq:cosh} on this truncated range. Since $Q$ has the
+sign of $S^2-T^2$ wherever nonzero, replacing $\cosh(\lambda S)$ by
+$\cosh(\lambda T)$ lowers the integrand pointwise. The discarded
+terms are nonnegative. Using the bound on $\E_0|Q|$ for the error gives
+\[
+                 \E_\nu Q\ge A\cosh(\lambda T)\delta qk
+                         \ge \exp(-O(k)).
+\]
+This also holds for mixtures of such independent products.
+
+For lists of signings with $D_q(a_i)\le3\sqrt{qk}$, all model means
+satisfy the required bound. The coefficient sum of $P$ in absolute
+value is at most $\sqrt{\ell}\,q^{k/2}$. Thus the sum for $Q$ after
+reducing sign squares is at most $R^{3k}$. By Lemma~\ref{lem:prod},
+on every nonexceptional step its conditional expectation for $X$ is
+at least $R^{-k}$ for large $q$. In particular at least an $R^{-4k}$
+fraction of starts give $|S|>T$. Repeating one signing in every slot
+proves the second assertion of Theorem~\ref{thm:traceintro}, since a
+signing with $D_q>3\sqrt{qk}$ already satisfies the conclusion.
+
+\subsection{A regime for global recolouring}\label{sec:strip}
+
+A carry strip of length $L$ at modulus $a\ge1$ consists of the
+integer points
+\[
+                 0\le x<(q-1)a,\qquad 0\le t=x+ay<L.
+\]
+It passes if each arithmetic progression of $q$ points with a nonzero
+step vector sees both colours. Its letter over $t$ contains $q-1$
+bits. Write $T(q)$ for the maximum passing length over all moduli and
+$W=W_2(q)$. Both the line $y=0$ and the line $x=0$ must pass, so
+their lengths $\min(L,(q-1)a)$ and $\lceil L/a\rceil$ are below $W$.
+Their product is at least $L$, giving $T(q)\le(W-1)^2$.
+
+Allow an arbitrary output bit over each $t$, including at unanimous
+letters. A certificate for this word is a matrix on $[L]\times[L]$
+with ones required at ordered pairs of endpoints of its monochromatic
+$q$-progressions, in increasing order, and zeros below the diagonal.
+The optimal rank, minimized over all output words and completions, is
+$\lfloor L/W\rfloor$ over every field. Indeed, successive disjoint
+blocks of length $W$ supply a triangular submatrix with unit diagonal.
+Conversely, mark the last point of each such block. Colour each
+intervening interval, including the ends, by a passing word of length
+at most $W-1$. Every monochromatic span must then meet a mark.
+
+In each row with index $i$ put a suffix of ones starting at the first
+mark at or after $i$, with all other entries zero. This integral
+completion has at most $\lfloor L/W\rfloor$ distinct nonzero rows.
+It follows that a uniform bounded-rank construction under unrestricted
+edits is equivalent to $T(q)=O(W)$.
+
+\begin{cor}\label{cor:strip}
+Suppose that on one longest horizontal line and one longest vertical
+line every $q$-term progression sees at least
+\[
+                     q/2-c_0\sqrt q\,\discunit
+\]
+of each bit, for a sufficiently small absolute $c_0>0$.
+Then $L\le W^{o(1)}$ as $q\to\infty$, and for large $q$ the full
+length admits an integral certificate of rank zero.
+\end{cor}
+
+\begin{proof}
+Set $c=\tfrac12\sqrt{8/(27\log 2)}$ and
+$Z=\exp\exp(c(\log q)^{3/2})$. A line of length at least $Z$ would
+by Theorem~\ref{thm:traceintro} have discrepancy at least
+$(2\sqrt{b(c)}-o(1))\sqrt q\,\discunit$. This is
+impossible for $c_0<\sqrt{b(c)}$. Thus $L\le Z^2=W^{o(1)}$
+by \eqref{eq:lower}, which proves both assertions.
+\end{proof}
+
+The corollary uses a strong additional balance condition. Passing alone
+requires just one occurrence of each colour. Extending the certificate
+bound to this regime remains unresolved.

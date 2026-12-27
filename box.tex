@@ -1,0 +1,360 @@
+\section{From sampled arrays to a whole box}\label{sec:box}
+
+Here is the form of the moving spectrum estimate that we prove.
+
+\begin{theorem}\label{thm:move}
+For every $y\in\F^n$, $n\ge1$, let $\Lambda(y)\subseteq\F$
+satisfy \eqref{eq:prank} in place of $\Gamma$, with $R\ge1$.
+Let $0<\alpha\le1/4$ and
+\[
+                     H=\big((2R/\alpha)(n+1)^n\big)^{C\log(2n)}
+\]
+for a sufficiently large absolute $C$. If $\log p\ge H$, for
+any $g:\F^n\to[-1,1]$ the conclusion of \eqref{eq:boxscore}
+holds with $\Gamma$ replaced by $\Lambda$ and $W\ge p^{1/H}$,
+$vW\le p$.
+\end{theorem}
+
+\subsection{The spectral hypothesis}
+
+First let us deduce Proposition~\ref{prop:box} from this theorem.
+In the smoothing estimate \eqref{eq:smoothinput}, each used
+frequency is in the half-spectrum of the translation experiment
+of \cite[\S3]{H} for the left observation $A_y$ with $m_1$ probes. Here
+\[
+     l=\lceil4(\mathcal M+\log(100/\alpha))\rceil,\qquad
+     m_1=\lceil 10^4\mathcal M l^2/\alpha^2\rceil
+\]
+and we use the two facts
+proved there that translating an observation leaves these
+multipliers unchanged and refinement can only increase them.
+The half-spectrum of any observation of log alphabet size $B$
+with that probe count has dissociated dimension at most $16m_1 B$,
+by the kernel entropy and signed spectrum estimates of that section.
+
+For $Y,z$ as in \eqref{eq:prank} take the single joint observation
+of all $A_y(u+z(y))$ for $y\in Y$. Its log alphabet size is at most
+\[
+         \mathcal M\sum_{\nu\in\{0,1\}^n}
+                      |\{z(y)+\nu\cdot y:y\in Y\}|
+\]
+since identical arguments of the same letter only need be read
+once. Its half-spectrum contains the whole union. This proves
+\eqref{eq:prank} for the spectra with $R=16m_1\mathcal M$.
+We have $\log(2R/\alpha)=O(m)$ and $n\log(n+1)\le m$,
+giving the parameter of Proposition~\ref{prop:box} for $n\ge1$.
+
+For $n=0$ the individual dissociated dimension is at most $R$.
+Take $W=\lfloor p^{1/(20(R+1))}\rfloor$. Pigeonhole multiples
+in $W^4$ bins per frequency of a maximal dissociated subset.
+This gives $1\le v\le W^{4R}$ with phase norms at most $W^{-4}$
+there, and hence at most $R W^{-4}\le W^{-2}$ on the entire
+spectrum. The bounds for $W,v$ follow as well.
+
+\subsection{Clearing denominators locally}
+
+In the proof of Theorem~\ref{thm:move} take a maximal dissociated
+list $\Gamma(y)$ from each $\Lambda(y)$, padded with zeros to
+$L=\lceil2^nR\rceil$. This is possible by \eqref{eq:prank}
+on singletons, and the lists still obey that estimate.
+
+\begin{lemma}\label{lem:clear}
+On a product of progressions $y(t)=o+v t$, $t\in[V]^n$, $vV\le p$,
+at each index keep any sublist of $\Gamma(y(t))$. Write
+$0<\epsilon\le1/4$ and put
+\[
+  h=\lceil10n2^nR/\epsilon\rceil,\quad k=16n^2 h^2,\quad
+  B=\lceil2^n R(n+1)(nk+1)\rceil,\quad N=\max(Lh^2,B+1).
+\]
+Suppose for every kept occurrence of $\xi$ there is
+$r_{t,\xi}\in\Q/\Z$ of denominator at most $M$ with
+\[
+              \|v\xi/p-r_{t,\xi}\|\le\eta,\qquad N\eta<M^{-N}.
+\]
+After erasing at most an $\epsilon$ fraction of the indices,
+one positive integer $D$ with
+$\log D\le 2B\log M$ satisfies
+$\|Dv\xi/p\|\le D\eta$ for every remaining entry.
+\end{lemma}
+
+\begin{proof}
+Every signed relation using at most $N$ kept occurrences holds
+also on the corresponding rational residues. Their signed sum
+has denominator at most $M^N$ and distance at most $N\eta$ to zero.
+
+Use the difference grids of Section~\ref{sec:del} in the cyclic
+index group $\Z/V\Z$. With row $a_j$ and column $b_k$ the moving
+coordinate has index $[b_k-a_j]_V$ in $[V]$. In \eqref{eq:prank}
+use $z=va_j$, choosing one representation in case of repetitions.
+Each projection has at most $2h$ values, since the moving part
+is $v a_j$ or one of $v b_k,v b_k+vV$. The deletion thus costs at
+most $n2^{n+2}R/h\le\epsilon$. Each remaining entry is recoverable
+with probability at least $1/2$ in each direction, and its
+rational residue satisfies the same recovery since at most
+$1+(h^2-1)L\le N$ occurrences are involved.
+
+Take $D$ the least common multiple of the remaining denominators.
+For $\ell^a\Vert D$, with $\ell$ prime, let $E_\ell$ be the
+indices where some remaining denominator is divisible by $\ell^a$.
+On each coordinate line meeting this set use such an entry as
+target. Every successful recovery has another cell in $E_\ell$,
+since sums cannot increase the largest $\ell$-part of a denominator.
+Each other cell has uniform marginal, so the set occupies a fraction
+at least $1/(2h^2)$ of that line. 
+
+Take a prime $V<P\le2V$, using $P=2$ at $V=1$.
+Embed $[V]^n$ by its indices in $\mathbb F_P^n$, leaving the
+other lists empty. Each $E_\ell$ occupies a fraction at least
+$\tau=1/(4h^2)$ of any line which it meets.
+For $k\le P$ take $u,c_1,\ldots,c_n$ independent uniform in this
+field and sample the indices
+\[
+                  (c_i+j_i u)_{i=1}^n,\qquad j_i\in[k].
+\]
+Each $E_\ell$ is hit with probability at least $1/2$.
+
+To prove this let $f_i$ be the suffix average of $1_{E_\ell}$
+given the first $i$ coordinates. The line support bound gives
+$f_i\le\tau^{-1}f_{i-1}$ pointwise by averaging over all suffixes.
+Let $Z_i$ be the average of $f_i$ on the first $i$ sampled lists,
+counting multiplicities. At a fixed prefix the $k$ samples
+$c_i+ju$ are pairwise independent uniforms. Their average of
+$f_i$ has mean absolute deviation at most $f_{i-1}/\sqrt{k\tau}$
+by the variance bound. Take the absolute value inside the average
+over previous index choices. For each such choice the previous
+coordinates are independent uniforms even conditional on $u,c_i$
+by their independent origins. Thus
+\[
+              \E|Z_i-Z_{i-1}|\le f_0/\sqrt{k\tau}.
+\]
+Summation gives $\E|Z_n-f_0|\le f_0/2$, proving the hit bound.
+If $k>P$, take the entire $\mathbb F_P^n$ instead.
+
+On every sample the kept field entries have dissociated dimension
+at most $B$. In \eqref{eq:prank} use $z=0$. Each sum of index
+representatives with coefficients $\nu_i$ has at most $nk+1$
+possible residues modulo $P$ by the common direction, and each
+residue has at most $n+1$ ordinary lifts. This includes the full
+sample when $P<k$. The chosen representations of physical
+positions are unique in the index box here, using $vV\le p$.
+
+Take one occurrence per element of a maximal dissociated subset
+of the sampled union. Every other entry has a signed representation
+on these occurrences, also valid on the rational residues since
+$B+1\le N$. Thus each detected maximal prime power divides a
+denominator on the chosen set. The sum of $a\log\ell$ over
+detected powers is at most $B\log M$. Taking expectations gives
+$\log D\le2B\log M$. Multiplication gives the phase bound.
+\end{proof}
+
+\subsection{Parameters and starting positions}\label{sec:boxstart}
+
+\begin{proof}[Proof of Theorem~\ref{thm:move}]
+Write $\epsilon=\alpha/100$ and take
+\begin{equation}\label{eq:pars}
+ \begin{aligned}
+     X&=2^n(n+1)(L+1)(R+1)/\epsilon,\qquad
+     m=\lceil C_0 n^2\log X\rceil,\\
+     T&=X(C_0(n+1))^n,\qquad
+                     A=T^{C_2\log(2n)},\qquad J=\lceil\exp(A^4)\rceil .
+ \end{aligned}
+\end{equation}
+Here $C_2$ will be a sufficiently large absolute constant independent
+of $C_0\ge2$, and $C_0$ is then chosen sufficiently large. Invoke
+Proposition~\ref{prop:packet} at tolerance $\epsilon$ and leave
+its offsets random. Put $g_0=g$ except for value $-1$ on the erased
+inputs. Write $b$ for the addition budget,
+$s=2(2m+2)^3$ for the core size bound and $L_*$ for the packet
+length. On each axis take as starting arguments its core and three
+independent uniforms. Set
+\[
+     M_0=(s+3)^n,\qquad X_0=2^{3n}(n+1)(s+33)^n(L_*+1)/\epsilon .
+\]
+By Proposition~\ref{prop:packet},
+\begin{equation}\label{eq:scales}
+        L_*+M_0+X_0\le T^{O(1)},\qquad b\le T^{O(\log(2n))}.
+\end{equation}
+Indeed $(\log X)^n\le n^n X$. All implicit constants are
+independent of $C_0$.
+
+Require the slice tests of Proposition~\ref{prop:quiet} for these
+three starting arguments with $\delta=X_0^{-C_1}$ for a sufficiently
+large absolute constant $C_1$. By \eqref{eq:pi} and Markov's
+inequality, the probability that this requirement fails is at most
+\begin{equation}\label{eq:sliceloss}
+                      n(1+s)^n\pi/\delta .
+\end{equation}
+Indeed in a test on axis $i$ even the indexed core choices
+on other axes use offsets independent of that axis.
+
+\paragraph{Choosing offsets after specifying the computation.}
+
+For independent uniform triples $(a_i,b_i,c_i)$ in the field and independent
+uniform $j,k\in[J]^n$, put
+\[
+y_i=a_i+j_i b_i+k_i c_i .
+\]
+Starting from $a_i,b_i,c_i$, compute this coordinate by at most $C_3\log J$
+binary additions for an absolute $C_3$. Doubling is allowed. For a zero
+coefficient simply omit that term.
+
+For a given triple and coefficients, impose \eqref{eq:packet} at these gates
+in axis $i$ for all choices of the arguments on axes less than $i$ from their
+starting lists $\{a_l,b_l,c_l\}\cup S_l$, and with arguments on axes greater
+than $i$ fixed to $y_l$. The number of tests is at most
+\begin{equation}\label{eq:ngates}
+G=C_3 n M_0\log J\le A^6.
+\end{equation}
+Each test on $i$ uses arguments independent of that axis's offsets. Thus for
+fixed triples and coefficients the probability of any failure is at most
+$G\pi$. This use of the random offsets covers dependent gate arguments,
+including doubling.
+
+When all tests succeed, every entry of $P(y)$ is a rational combination of
+entries of starting packets on
+\[
+\prod_{i=1}^n(\{a_i,b_i,c_i\}\cup S_i).
+\]
+To see it, first substitute through the computation on axis 1, leaving all
+other arguments at their final values. The resulting entries have argument 1
+in its starting list. Then substitute on axis 2 at those starting arguments,
+and continue in order. This is why \eqref{eq:ngates} needs no joint choices of
+intermediate arguments on distinct axes. Along any term of the expansion each
+individual test is used at most once, since a binary computation is acyclic
+and a term using a core argument stops on that axis. Thus the product of the
+at most $G$ test denominators suffices for \emph{all} the combinations for
+this fixed output. Their absolute row sums are at most $e^{Gb}$ as well. By
+\eqref{eq:scales}, \eqref{eq:pars} and \eqref{eq:ngates}, both quantities are
+at most
+\begin{equation}\label{eq:finalM}
+M=\exp(A^8).
+\end{equation}
+No common multiple over different triples or coefficient choices is taken.
+
+Choose $C_0$ large enough so that \eqref{eq:sliceloss} is at most $1/4$ and
+$G\pi\le\epsilon/4$. These choices are compatible. Indeed after suppressing
+the term $\exp(-m/400)$ the logarithms of the bounds, including a factor
+$1/\epsilon$, are
+\[
+O(n\log T+n^2\log X)=O(n^2(\log X+\log C_0)).
+\]
+Here $C_1,C_2,C_3$ were fixed independently of $C_0$. Thus \eqref{eq:pars}
+suffices. Fix offsets satisfying the slice requirements and with overall
+probability of computation failure over triples and coefficients at most
+$\epsilon$.
+
+\paragraph{Choosing one reference box.}
+
+Define
+\[
+F(a,b,c)=\E_{j,k}\big(g_0(y)
+                            -2\,1_{\{\text{computation failure}\}}\big).
+\]
+Its mean is at least $\E g-4\epsilon$ since $y$ is uniform for fixed
+coefficients. As $F\le1$, a fraction at least $2\epsilon$ of triples satisfy
+\begin{equation}\label{eq:tripscore}
+F\ge\E g-10\epsilon.
+\end{equation}
+Indeed if the fraction were smaller the average would be at most $\E
+g-10\epsilon+2\epsilon(2+10\epsilon)<\E g-4\epsilon$.
+
+Apply Proposition~\ref{prop:quiet} on the set of triples in
+\eqref{eq:tripscore} with density parameter $\epsilon$.
+By \eqref{eq:scales}, all three bounds for the loss in
+log width, the minimum $\log p$, and the log inverse density are
+at most $T^{O(\log(2n))}$. Choose $C_2$ large enough to dominate
+these bounds by $A$. Increasing $C$ in Theorem~\ref{thm:move}
+we can assume
+\[
+                   H\ge A^{32},\qquad \log p\ge A^{32}.
+\]
+This follows since $\log T=O(\log(2R/\alpha)+n\log(n+1))$
+with $C_0$ now fixed. We obtain a product box of common
+step $e$ and width $W_0$, with $eW_0\le p$,
+$W_0\ge p^{1/A}$ and $\log W_0\ge A^{30}$.
+On a subset $D_0\subseteq[W_0]^{3n}$ of density at least $e^{-A^2}$,
+\eqref{eq:tripscore} holds at the corresponding triples and
+\begin{equation}\label{eq:quietphase}
+                    \|e\xi/p\|\le W_0^{-6}
+\end{equation}
+for every entry of every starting packet.
+
+\paragraph{Projection to a box with rational phases.}
+
+Use Lemma~\ref{lem:projection} on $D_0$ at $J$ from \eqref{eq:pars}, with
+$\rho=\epsilon^2/(100(1+C_4)^n)$ for the absolute constant $C_4$ of that
+lemma. Its size hypotheses hold since $1/(J\operatorname{dens}(D_0))\le\rho$
+and
+\[
+100n(1+\rho^{-1}A^2)\log J
+                                         \le A^{10}\le\log W_0 .
+\]
+It supplies an index box $\mathcal B=t_0+L_1[V]^{3n}$ with $V\ge\sqrt{W_0}$
+and $L_1 V\le W_0$.
+
+Averaged over $j,k$, the $\ell^1$ distance between the laws of $y$ for uniform
+indices in $D_0\cap\mathcal B$ and in $\mathcal B$ is at most $\epsilon$. This
+follows by Cauchy--Schwarz from \eqref{eq:projection}, since for fixed $j,k$
+the field outputs are obtained from the integer projections by multiplication
+by $e$, a translation and reduction.
+
+Put $v=eL_1$ and $\eta=W_0^{-4}$. Give $\widetilde g(y)$ the value $g(y)$ when
+every $\xi\in\Gamma(y)$ has
+\begin{equation}\label{eq:finalrat}
+\|v\xi/p-r\|\le\eta
+               \quad\text{for some }r\in\Q/\Z
+                           \text{ of denominator }\le M,
+\end{equation}
+and value $-1$ otherwise. This depends only on the output and the common
+parameters. For triples indexed by $D_0\cap\mathcal B$ and any $j,k$,
+\[
+\widetilde g(y)\ge
+                         g_0(y)-2\,1_{\{\text{computation failure}\}}.
+\]
+For a surviving output and successful computation, use the expression
+\eqref{eq:finalM} of the first $L$ packet entries. Replace each starting phase
+$e\xi_{\rm start}/p$ by a nearest integer as in \eqref{eq:quietphase} and
+multiply by $L_1$. The field identity on clearing the common denominator
+becomes an integer identity up to a multiple of $p$. The corresponding phase
+adjustment is rational with that same denominator. Thus the resulting rational
+approximant has denominator at most $M$ and error at most $L_1 M
+W_0^{-6}\le\eta$. This proves \eqref{eq:finalrat}. In the failure and erasure
+cases the claimed lower bound follows from $g_0\le1$ and its value on
+erasures.
+
+Averaging and using \eqref{eq:tripscore} proves a lower bound $\E
+g-10\epsilon$ on the mean of $\widetilde g$ over coefficients and retained
+indices in $\mathcal B$. The projection estimate loses at most $\epsilon$ on
+passing to the whole $\mathcal B$. Fix $j,k$ and the variables of $b,c$ by
+averaging. The free $a$ variables now give
+\begin{equation}\label{eq:prav}
+\E_{t\in[V]^n}\widetilde g(o_0+v t)
+                                     \ge\E g-11\epsilon,
+                             \qquad vV\le p.
+\end{equation}
+
+\paragraph{One denominator on the final box.}
+
+Apply Lemma~\ref{lem:clear} at tolerance $\epsilon$ to \eqref{eq:prav},
+keeping the full lists $\Gamma$ precisely when \eqref{eq:finalrat} holds. With
+$N,B$ of that lemma, we have
+\[
+N+2B+L\le A
+\]
+by \eqref{eq:pars} and an absolute choice of $C_2$. In
+particular $N\eta<M^{-N}$ by \eqref{eq:finalM} and $\log W_0\ge A^{30}$. Hence
+except on at most an $\epsilon$ fraction of the indices, all kept entries
+satisfy $\|Dv\xi/p\|\le D\eta$ with one integer $1\le D\le\exp(A^9)$. At these
+points every entry of the original $\Lambda$ satisfies the bound $L D\eta\le
+V^{-2}$ by its signed representation.
+
+Take $W=\lfloor V/D\rfloor$ and $u=Dv$. Split the index intervals of
+\eqref{eq:prav} into residue classes modulo $D$ and truncate each to $W$
+terms. The erasures cost at most $2\epsilon$ and truncation costs at most
+$2nD/V\le\epsilon$ in the mean. Thus one product of retained classes has
+average for $g_{u,W}$ at least $\E g-14\epsilon$. Also
+\[
+uW\le p,\qquad W\ge V/(2D)\ge W_0^{1/3}\ge p^{1/H}
+\]
+with $H\ge3A$ by the absolute choice of $C$. This proves the theorem.
+\end{proof}

@@ -1,0 +1,126 @@
+\section{Results and dependencies}\label{sec:overview}
+
+Write $[n]=\{0,\ldots,n-1\}$. In an interval a progression of length $k$
+has terms $x+id$ for $i\in[k]$, with $d>0$ unless both signs are specified.
+Let $W_2(k,l)$ be the first length forcing a first-colour $k$-term progression
+or a second-colour $l$-term progression, and put $W_2(k)=W_2(k,k)$.
+Use $W(r,k)$ for $r$ colours with common target $k$.
+All logarithms are natural, and all implicit constants in the uniform
+estimates are absolute.
+
+\begin{theorem}\label{thm:main}
+For $3\le k\le l$ and $r\ge2$,
+\[
+ \log\log W_2(k,l)\ll \wcost{k}\log(2l/k),\qquad
+ \log\log W(r,k)\ll \wcost{k}\log r .
+\]
+For real $r\ge2$, if $\log\log N\ge C \wcost{k}\log r$
+for a sufficiently large absolute $C$, every subset of $[N]$ of
+density at least $1/r$ contains a $k$-term progression.
+For $1\le t\le k/2$ there is also a bound for sets of high density.
+Writing $r_k(N)$ for the largest size avoiding such progressions, we have
+\[
+   \log\log N\ge C \wcost{t}\log(2k/t)
+          \quad\Longrightarrow\quad r_k(N)<(1-t/k)N .
+\]
+\end{theorem}
+
+The December manuscript \cite{H} obtains the upper bound
+$k^{128}\log^2(2r)$ for the threshold at density $1/r$, and gives the lower estimate
+\begin{equation}\label{eq:lower}
+ \log\log W_2(k)\ge
+    \left(\sqrt{8/(27\log 2)}-o(1)\right)(\log k)^{3/2}.
+\end{equation}
+
+Our improvement to the powers in the upper bounds leaves an enormous
+gap to \eqref{eq:lower}. In particular the problem of comparing areas
+of passing rectangles to $k W_2(k)$ at the \emph{same} $k$ is open.
+The arguments here are mathematical proofs for review. The verification
+of \cite{H} covers the cited work only. We have not formalized the
+new deductions.
+
+\begin{theorem}[Common approximation]\label{thm:common}
+Let $p$ be prime and $U$ any finite abelian group. Let $s,a\ge1$,
+$M\ge1$, and $0<\epsilon\le1/2$. Let $Y_i:\F\times U\to\mathcal A_i$
+for $1\le i\le s$ be observations with
+$\sum_i\log|\mathcal A_i|\le M$.
+For each $i$ and $z\in\F$ suppose some $v_i(z)\in U$ satisfies
+\[
+                 Y_i(x+z,u+v_i(z))=Y_i(x,u)
+\]
+for all $x,u$. Take any function $T$ of the observations with values
+in $[0,1]^a$ and set $F(x)=\E_u T((Y_i(x,u))_i)$.
+For $d=s+2$ and $Z=(2+M+a)/\epsilon$ put
+\begin{equation}\label{eq:loss}
+                      H=\exp\big(C \ccost{d}(\log d+\log Z)\big)
+\end{equation}
+with a sufficiently large absolute constant $C$.
+If $\log p\ge H$ there is a partition of $[p]$ into ordinary arithmetic
+progressions, each of length at least $p^{1/H}$, and a function
+$F_*:[p]\to[0,1]^a$ constant on each part, such that
+$\E_x\norm{F(x)-F_*(x)}_\infty\le\epsilon$.
+\end{theorem}
+
+Our main use of the improvement in \eqref{eq:loss} is at smaller
+values of $s$ than the progression length. Call a binary word
+\emph{passing at length $q$} if every $q$-term progression sees both
+bits. An ordered list of bits on a progression is called its trace.
+A signing has values in $\{-1,1\}$, and $D_q(f)$ denotes the maximum
+absolute sum of a signing on a $q$-term progression.
+
+\begin{theorem}[Trace and discrepancy consequences]\label{thm:traceintro}
+Fix $c>0$ and suppose $\log\log N\ge c(\log q)^{3/2}$.
+For a sufficiently small constant $b=b(c)>0$ take $k$ to be the
+largest even integer at most $b\traceunit$.
+For all sufficiently large $q$, the following hold.
+\begin{enumerate}
+\item The $q$-term traces of any passing binary word on $[N]$ determine
+every real multilinear polynomial of degree at most $k$ on $\{0,1\}^q$.
+This persists after deletion of any fewer than $(100q)^{-10k}N^2$
+progressions. There remain at least $\sum_{j=0}^k\binom{q-1}j$
+distinct traces modulo complementation.
+\item Every signing on $[N]$ satisfies
+$D_q(f)\ge(2-o(1))\sqrt{qk}$.
+\end{enumerate}
+\end{theorem}
+
+\subsection*{How the proof fits together}
+
+Section~\ref{sec:counts} deduces Theorem~\ref{thm:main} from
+Theorem~\ref{thm:common}. Section~\ref{sec:remove} reduces the latter
+to a simultaneous approximation for moving spectra. For clarity we
+name the inputs used from the standalone upper-bound paper in \cite{H}.
+\begin{itemize}
+\item We use the punctured cube prediction of Lemma 2.1 and
+the smoothing, entropy and dimension estimates of Section 3.
+\item We use the scalar polynomial inverse estimate and the linear
+return estimate in Section 8. The use of recorded functions, ternary
+interpolation and difference grids builds on Sections 9 and 10.
+\end{itemize}
+
+Sections~\ref{sec:flatten}--\ref{sec:projection} develop two analytic
+tools. A family of functions can be made small in phase on a box
+once it admits a suitable sequence of affine interpolations.
+A projection estimate then lets us use a sparse subset of that
+box while preserving a prescribed average.
+
+The algebraic argument has two parts. In Sections~\ref{sec:grids}
+and~\ref{sec:compression} we find short lists with addition rules.
+Two blocks of axes can be combined at a fixed polynomial cost by
+sampling on grids with a shared direction. We use a balanced recursion.
+
+Sections~\ref{sec:orient}--\ref{sec:defects} put the addition rules
+in a form that separates the arguments of the two factors in every
+error term. One shear argument removes unused random arguments.
+Another separates the remaining positions in a rational vector space.
+The resulting coordinate changes commute in the required quotients.
+This allows a simultaneous choice of bases before specializing to any
+one variable. In Section~\ref{sec:restrict} either factor in a term
+can be used to bound its effect on interpolation. Their numbers of
+arguments add up to less than the original number, which is where
+the logarithm in the exponent of \eqref{eq:loss} enters a second time.
+
+Section~\ref{sec:box} assembles the proof, clearing the last varying
+denominators by detecting prime powers on one more grid.
+Section~\ref{sec:words} proves Theorem~\ref{thm:traceintro} and
+applies it to carry strips.

@@ -1,0 +1,90 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=28mm,top=26mm,bottom=28mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,xcolor,fancyhdr}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{173451}
+\definecolor{accent}{HTML}{016862}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdftitle={Paired addition defects and van der Waerden numbers},
+  pdfsubject={Research draft in arithmetic Ramsey theory}}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.35em}
+\clubpenalty=10000
+\widowpenalty=10000
+\allowdisplaybreaks[2]
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}Paired addition defects and progression counts}
+\fancyhead[R]{\small\color{ink}Research draft}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{defn}[theorem]{Definition}
+\newcommand{\F}{\mathbb F_p}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\ang}[1]{\left\langle#1\right\rangle}
+\newcommand{\ccost}[1]{#1^2\log(2#1)}
+\newcommand{\wcost}[1]{#1^3\log(2#1)}
+\newcommand{\traceunit}{\frac{(\log q)^{1/6}}{(\log\log q)^{1/3}}}
+\newcommand{\discunit}{\frac{(\log q)^{1/12}}{(\log\log q)^{1/6}}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\pol}{\operatorname{poly}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diss}{\operatorname{diss}}
+\newcommand{\rel}{\mathcal R}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dd}{\mathcal D}
+\newcommand{\mat}{\operatorname{Mat}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{accent}\small\scshape Research draft \enspace / \enspace 27 December 2026}\\[9pt]
+{\color{ink}\LARGE\bfseries Paired addition defects and\\[4pt]
+van der Waerden numbers\par}
+\end{center}
+\begin{abstract}
+Building on the common approximation method of Dominic H, we obtain
+\[
+ \log\log W(r,k)\ll \wcost{k}\log r,\qquad
+ \log\log W_2(k,l)\ll\wcost{k}\log(2l/k)
+\]
+for $r\ge2$ and $3\le k\le l$. The first bound also holds at density
+$1/r$. We approximate conditional averages by functions constant on
+long arithmetic progressions. The principal loss comes from making a
+collection of moving frequencies simultaneously small at one step.
+We use shared sampling directions to reduce the number of generators.
+On small arrays, two shear arguments give compatible rational changes
+of coordinates. Each error of additivity then splits into terms in
+disjoint sets of variables. Two ways of controlling each term let us
+double the number of variables treated in a single restriction.
+We also give bounds for the diversity of binary strings and the
+discrepancy of signs on progressions of a prescribed length.
+\end{abstract}
+\input{overview}
+\input{counting}
+\input{descent}
+\input{flatten}
+\input{projection}
+\input{grids}
+\input{compression}
+\input{orientation}
+\input{canonical}
+\input{defects}
+\input{restriction}
+\input{box}
+\input{words}
+\input{references}
+\end{document}

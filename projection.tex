@@ -1,0 +1,134 @@
+\section{Averaging integer projections}\label{sec:projection}
+
+A set of density $\delta$ in a box can have congruence biases even
+on very long intervals. We first remove significant concentrations on
+small progressions and then average over two independent coefficients
+in each coordinate. The summability of the resulting rational-frequency
+bounds is the reason for using three variables per axis.
+
+For $K=3n$, write the coordinates of $[W]^K$ as $(a_i,b_i,c_i)$,
+$i\in[n]$. For two independent uniform $j,k\in[J]^n$ let
+\[
+          \pi_{j,k}(a,b,c)=(a_i+j_i b_i+k_i c_i)_{i\in[n]} .
+\]
+These projections take values in $\Z^n$.
+Let $u_D$ denote uniform probability on a nonempty finite set $D$
+and write $\|\mu\|_1=\sum_x|\mu(x)|$ for a signed measure.
+The image of $\mu$ by a map $\pi$ is denoted by $\pi_*\mu$.
+
+\begin{lemma}\label{lem:projection}
+Let $D\subseteq[W]^K$ have density $\delta>0$, with $n\ge1$.
+Take $0<\rho\le1/2$ and an integer $J\ge\max(100K,\rho^{-1})$.
+Assume
+\[
+             \log W\ge100 n(1+\rho^{-1}\log(1/\delta))\log J.
+\]
+There is a box $B=t+L[V]^K\subseteq[W]^K$, $LV\le W$,
+$V\ge\sqrt W$, with density of $D$ at least $\delta$ in $B$,
+such that
+\begin{equation}\label{eq:projection}
+ \E_{j,k}\norm{(\pi_{j,k})_* u_{D\cap B}-(\pi_{j,k})_* u_B}_1^2
+              \le C^n\left(\rho+\frac{1}{J\delta}\right).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\emph{Restriction.}
+At current width $w$ in box indices let $\Delta$ be the density of
+the current set $D'$ in $X=[w]^K$. Put $b=\lfloor w/J^{4n}\rfloor$.
+If some subbox with side $b$ and common step $1\le h\le J^n$
+has density greater than $(1+\rho)\Delta$, pass to that box and
+reindex. There are at most $2\rho^{-1}\log(1/\delta)$ such steps.
+Each costs at most a factor $2J^{4n}$ in width, so $w\ge\sqrt W
+\ge J^{8n}$ throughout. The product $L$ of the steps satisfies
+$Lw\le W$. At termination put $V=w$. Passing back to the original
+coordinates subsequently translates each projection and multiplies it
+by $L$, which preserves the distance in \eqref{eq:projection}.
+
+Let $f=u_{D'}-u_X$ on $\Z^K$. Use
+$\widehat f(\xi)=\sum_x f(x)\ee(x\cdot\xi)$ on $(\R/\Z)^K$.
+We have $w^K\sum_x |f(x)|^2\le 1/\delta$.
+For $1\le h\le J^n$ let $\phi_h$ be uniform on $h[b]^K$.
+Then
+\begin{equation}\label{eq:smoothed}
+ w^K\sum_x|f*\phi_h(x)|^2\le8\rho,\qquad
+ |\widehat\phi_h(\xi)|\ge1/2
+ \quad\text{if}\quad
+ \max_i\mathrm{dist}(\xi_i,h^{-1}\Z)\le J/w .
+\end{equation}
+Indeed $u_{D'}*\phi_h\le(1+\rho)w^{-K}$ by the stopping condition.
+A truncated progression at an end can be extended to a full one
+since every residue has at least $b$ available points.
+Also $u_X*\phi_h\le w^{-K}$. Both distributions are supported
+on $Y=[w+hb]^K$, with $|Y|\le(1+\rho)w^K$ by $hb/w\le J^{-3n}$.
+Each has squared distance to $u_Y$ at most
+$(1+\rho)w^{-K}-|Y|^{-1}\le2\rho w^{-K}$. This gives the first
+inequality. For the second, the phase in cycles on $h[b]^K$ is
+within $KhbJ/w\le KJ^{1-3n}$ of an integer.
+
+\emph{Sampling.}
+Divide each circle into $w$ equal half-open bins. For a nonnegative
+measure $\sigma$ of mass at most $m_0$ in each product of bins
+and a function $G$ supported on $[2w]^K$ we have
+\begin{equation}\label{eq:sampling}
+       \int|\widehat G|^2\,d\sigma
+             \le C_0^K m_0 w^K\sum_x |G(x)|^2 .
+\end{equation}
+
+On an interval $I$ of length $1/w$ the fundamental theorem of calculus
+and Cauchy--Schwarz give
+$\sup_I |P|^2\le2w\int_I|P|^2+2w^{-1}\int_I|P'|^2$.
+Iterate through the variables and sum over bins. For the mixed
+derivative in variables $S$, Parseval bounds the squared integral by
+$(4\pi w)^{2|S|}\sum_x|G(x)|^2$, giving \eqref{eq:sampling}.
+
+For one triple take $P=10Jw$ and consider the measure that counts
+$\theta\in[P]/P$, averages independently over $j,k\in[J]$, and
+places the resulting mass at $(\theta,j\theta,k\theta)$ on three
+circles. Its total mass is $P$.
+
+If $\|h\theta\|>1/w$ for all $1\le h\le J$, its contribution
+per product of bins is $O(1/J)$. The first bin permits at most $11J$
+values of $\theta$ and, for each such $\theta$, the specified second
+and third bins allow at most one choice apiece by separation.
+Call this the minor part.
+
+Otherwise write $\theta=a/h+\beta$ modulo one with $1\le h\le J$,
+$a/h$ reduced and $|\beta|\le1/(hw)$. This reduced fraction is
+unique since $w\ge J^{8n}$. Split this major part by $h$ and
+dyadic $T\ge1$ such that $T\le1+Jw|\beta|<2T$. For each pair
+$h,T$ the mass per product of bins is
+\begin{equation}\label{eq:major}
+                            O(1/(h^2 T)).
+\end{equation}
+
+To see this, the first bin permits only one $a$ modulo $h$ and
+then $O(T)$ values of $\theta$. The bin for $j\theta$ determines
+$j$ modulo $h$, since $|j\beta|\le J/(hw)$ and the rational
+residues are separated by $1/h$. For $T=1$ this gives $O(J/h)$
+choices. Otherwise the spacing in a lift of that short arc is
+$h|\beta|$, giving $O(1+1/(wh|\beta|))=O(J/(hT))$ choices since
+$T\le1+J/h$. The same holds for $k$. Multiply the counts and divide
+by $J^2$ to give \eqref{eq:major}. Each of the three coordinates
+is within $J/w$ of a multiple of $1/h$.
+
+\emph{Projection.}
+The integer projected points are in $[P]^n$. Cauchy--Schwarz and
+discrete Parseval on $(\Z/P\Z)^n$ give
+\[
+ \E_{j,k}\norm{(\pi_{j,k})_* f}_1^2\le
+ \E_{j,k}\sum_{\theta\in([P]/P)^n}
+  \left|\widehat f\big((\theta_i,j_i\theta_i,k_i\theta_i)_{i\in[n]}\big)
+                                                        \right|^2 .
+\]
+This is bounded by summing the corresponding integrals against products
+of the preceding measures. On product components with at least one
+minor factor use \eqref{eq:sampling} on $f$.
+Since $\sum_{h,T}1/(h^2 T)$ is bounded for dyadic $T$,
+the total is at most $C_1^n/(J\delta)$.
+On all-major components take $h$ equal to the product of their
+denominators, at most $J^n$. By \eqref{eq:smoothed} we can use
+$4|\widehat{f*\phi_h}|^2$ instead. This convolution is supported
+in $[2w]^K$. Equations~\eqref{eq:smoothed}--\eqref{eq:major}
+bound this contribution by $C_2^n\rho$.
+\end{proof}

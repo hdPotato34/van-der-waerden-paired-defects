@@ -1,0 +1,294 @@
+\section{Addition defects on disjoint variables}\label{sec:defects}
+
+For a set $A$ of axes write $A-i=A\setminus\{i\}$.
+For a function of $t_A$ and $i\in A$ use
+\[
+         \partial_i F(x,y;t_{A-i})
+         =F(x+y;t_{A-i})-F(x;t_{A-i})-F(y;t_{A-i}).
+\]
+A rational matrix function $D$ of a pair is a cocycle if
+\begin{equation}\label{eq:cocycle}
+           D(x,y)+D(x+y,z)=D(y,z)+D(x,y+z).
+\end{equation}
+Putting $\phi(t)=-p^{-1}\sum_u D(t,u)$ and averaging in $z$
+gives $\partial\phi=D$. If the denominators of $D$ are prime
+to $p$, then the reduction of $p\phi$ is additive, so that
+\begin{equation}\label{eq:slope}
+                       \overline{p\phi(t)}=t\theta
+\end{equation}
+for a field matrix $\theta$. We call this the slope of $D$.
+The bar denotes reduction over $\F$ throughout.
+
+\begin{prop}\label{prop:defects}
+In the setting of Section~\ref{sec:array}, for sufficiently large
+$C$ in \eqref{eq:canX} there are integers $d_A\ge0$ with
+$\sum_A d_A\le L(s+10)^n$ and field columns $E_A(t_A)$ of length $d_A$.
+At an independent uniform input, except with probability $\epsilon$,
+the packet entries with arbitrary arguments replaced by original
+cores, including no replacements, are simultaneously recovered as
+rational combinations of the $E_A(t_A)$ on the remaining axes.
+
+For $i\in A$ and $B\subseteq A-i$ there are rational matrices
+$D^i_{A,B}$ of format $d_A$ by $d_B$ with arguments
+\[
+                     x_i,y_i,\qquad t_{A\setminus(B\cup\{i\})}.
+\]
+They are exact cocycles in the first pair for every choice of the
+remaining arguments. Write $\theta^i_{A,B}$ for their slopes,
+which depend only on the remaining arguments. All reconstruction
+and cocycle matrices have polynomial budgets in $Xb$ and denominators
+prime to $p$. The following rules hold, each except on $\epsilon$
+of the inputs with independent uniform arguments including the
+moving pair,
+\begin{equation}\label{eq:E}
+          \partial_i E_A=\sum_{B\subseteq A-i}\overline{D^i_{A,B}} E_B ,
+\end{equation}
+and, for $C'\subseteq A\setminus\{i,j\}$ with distinct $i,j\in A$,
+\begin{equation}\label{eq:theta}
+ \partial_j\theta^i_{A,C'}=
+       \sum_{C'\cup\{i\}\subseteq B\subseteq A-j}
+                 \overline{D^j_{A,B}}\,\theta^i_{B,C'}
+       -\sum_{C'\cup\{j\}\subseteq B\subseteq A-i}
+                 \theta^i_{A,B}\,\overline{D^j_{B,C'}} .
+\end{equation}
+\end{prop}
+
+The argument convention in both formulas is that all unchanged
+variables have their indicated labels. In every product the two
+factors have disjoint sets of arguments, whose union is the original
+set with one argument replaced by its moving pair. Taking the slope
+of the rational factor removes this pair altogether.
+
+\subsection{Compatible lifts of bases}
+
+\begin{proof}[Proof of Proposition~\ref{prop:defects}]
+Designate one free slot $a_i$ per axis as reference.
+All constructions use the successful arrays of Section~\ref{sec:canonical}
+and the indicated transformations. We will fix the pivots and
+references by averaging. For a cell with one slot $t_i$ per
+$i\in A$ write $V_A(t_A)$ for its space $V_c$ in
+\eqref{eq:cell}. We suppress arguments when clear.
+
+At $t_A=a_A$ choose a basis $E_A(a_A)$ of a complement to
+$\sum_{i\in A} V_{A-i}$ inside $V_A(a_A)$, from the original
+positions. Its length is $d_A$. These choices for all subsets
+give a basis of the whole reference array by \eqref{eq:cell},
+proving the bound on $\sum_A d_A$.
+
+For a mixture $t_A$ of references and other independent slots let
+$I=\{i\in A:t_i\ne a_i\}$ and let $t^{(i)}$ replace $t_i$
+by $a_i$. Construct the column $E_A(t_A)$ by induction on $|I|$,
+requiring, for each $i\in I$,
+\begin{equation}\label{eq:lift}
+ E_A(t_A)\pmod{V_{A-i}}
+       =T_i(a_i\to t_i)\big(E_A(t_A^{(i)})\pmod{V_{A-i}}\big).
+\end{equation}
+For $i,j\in I$ distinct the prescriptions agree modulo
+$V_{A-i}+V_{A-j}$ by induction and commutation.
+Indeed one can start from the column with both slots at their
+references. By \eqref{eq:cell} each prescription specifies the
+components containing its slot. Pairwise agreement thus specifies
+every component meeting $I$ consistently. The remaining freedom
+is $V_{A\setminus I}(a_{A\setminus I})$. For $I\ne\varnothing$
+fix it by requiring zero under a predetermined rational projection
+onto this subspace, obtained by extending a basis drawn from
+the positions. This gives a unique lift.
+
+On the quotient by all proper subcells the columns still form
+a basis, since the changes of coordinates preserve the indicated
+subspaces. Hence
+\begin{equation}\label{eq:Ebase}
+                   (E_B(t_B))_{B\subseteq A}
+                      \quad\text{is a basis of }V_A(t_A).
+\end{equation}
+Formula \eqref{eq:lift} holds also for a change between two
+nonreference slots by composition through the reference.
+
+\paragraph{Dependence and budgets.}
+Use deterministic choices of bases and projections in the canonical
+spaces. For a change of slot the array containing just the two slots
+on that axis, besides the cores, suffices. This follows from the
+restriction property of $T_i$. Its matrix on the two quotients is
+obtained by a minor solve on matching $Q$ rows, at polynomial
+budget. To bound all lifts for a fixed cell use a \emph{single}
+linear system for its at most $2^{|I|}$ mixtures with references,
+taking \eqref{eq:lift}, the projection conditions and the initial
+column as equations. It has a unique solution as just proved.
+The dimension is polynomial in $X$. Clearing denominators by rows
+and taking maximal minors gives polynomial budgets for the entire
+solution. Uniqueness ensures agreement with the solutions for
+smaller mixtures. Recovering the original entries by
+\eqref{eq:Ebase} uses one further minor solve.
+
+Represent each column rationally on its original positions by
+a basis drawn from them, and evaluate this representation on
+the actual field packets. We keep the notation $E_A$ for the
+resulting field columns. The definitions use only the pivots,
+references and displayed arguments. Use zero defaults if a required
+operation fails or exceeds the stated polynomial bounds.
+Each successful array realizes the same choices and the correct
+recoveries by \eqref{eq:minor}.
+
+\subsection{Where the variables go}
+
+Use $x,y,x+y$ on axis $i$. In the common rational model
+$\partial_i E_A$ lies in $V_{A-i}$. Indeed modulo this space
+the slot at the sum is the graph of $T_i(x\to y)$.
+The column at the sum projects to the columns at $x,y$.
+To see the normalization, express its class on the spanning
+$Q$ rows there. The projections give the matching rows at $x,y$
+by \eqref{eq:oriented}, and transport to the reference gives the
+same result before and after projection. Now use \eqref{eq:lift}.
+
+Expand on the basis of $V_{A-i}$ from \eqref{eq:Ebase}. The
+coefficient at $E_B$ is unchanged if any $t_j$, $j\in B$,
+is replaced by the reference $a_j$. Compare modulo the full
+$j$-core span using $T_j(t_j\to a_j)$. All three terms of the
+defect are carried to the corresponding terms by \eqref{eq:lift}.
+For the sum term this uses the last graph restriction of
+Section~\ref{sec:commute}. All basis columns containing $j$
+are carried to their corresponding columns. The other columns
+vanish, and those containing $j$ stay independent by
+\eqref{eq:Ebase} and the intersection with the $j$-core.
+This proves the assertion on coefficients.
+
+Replace every argument of $B$ in this way and define $D^i_{A,B}$
+provisionally by this computation. It uses only $x,y$ and the
+slots in $A\setminus(B\cup\{i\})$ besides the fixed data.
+For the sum term express the generators there by the explicit
+substitution of \eqref{eq:oriented} on $x,y$, so the canonical
+space at $x,y$, their reference and the other indicated positions
+suffices. This takes boundedly many minor solves with polynomial
+budgets. On success we have, in the rational model,
+\begin{equation}\label{eq:qE}
+                  \partial_i E_A=\sum_{B\subseteq A-i}D^i_{A,B} E_B .
+\end{equation}
+
+Associate the two additions of three independent slots on $i$
+in either order. Comparing coefficients in \eqref{eq:qE} gives
+\eqref{eq:cocycle} for the provisional matrices.
+For distinct $i,j$ compare $\partial_j\partial_i E_A$ and
+$\partial_i\partial_j E_A$. For each $C'\subseteq A\setminus\{i,j\}$
+this gives the rational identity
+\begin{equation}\label{eq:mixed}
+ \begin{aligned}
+   \partial_j D^i_{A,C'}
+      +\sum_{C'\cup\{j\}\subseteq B\subseteq A-i}
+                        D^i_{A,B}D^j_{B,C'}
+     =\partial_i D^j_{A,C'}
+      +\sum_{C'\cup\{i\}\subseteq B\subseteq A-j}
+                        D^j_{A,B}D^i_{B,C'} .
+ \end{aligned}
+\end{equation}
+Indeed in each term affected by a difference just one factor
+depends on that argument. Both comparisons hold in one space
+by the bounded shear path identities and independence of the
+columns in \eqref{eq:Ebase}.
+
+Each assertion here uses at most a reference and three independent
+slots on any axis, with the bounded paths already specified. This
+includes mixtures with references on any subset of the other axes.
+There are polynomially many required assertions in $X$.
+Take $A_0$ in Section~\ref{sec:array} sufficiently large.
+Fix good pivots and references by averaging the sum of the error
+probabilities, counted also for the reference array. Each error
+for the resulting fixed functions is now at most any prescribed
+inverse power of $X$, by choosing the original power sufficiently
+large. Assertions omitting arguments are covered by adjoining
+unused independent uniforms. We next make the provisional cocycles
+exact, allowing small changes in these errors.
+
+\subsection{Correcting a cocycle}
+
+We give the bounded correction used here. Let $D(x,y)$ be rational
+matrices of budget $H\ge2$, denominators prime to $p$, and cocycle identity failing on a fraction
+$\lambda<1/100$ of the triples in $\mathbb F_p^3$. There exists an exact
+cocycle $D_*$ of budget $O(H)$ differing on at most $16\lambda$ of the
+pairs. No assumption on a denominator common to all inputs is needed.
+
+Write $D_x(t)=D(x,t)$, and use the distance
+\[
+       d(F,G)=\min_c\Pr_t(F(t)-G(t)\ne c)
+\]
+on functions modulo constants. For fixed $x$ define
+\[
+       A_{x,r}(t)=D(x+r,t-r)-D(r,t-r).
+\]
+For independent uniform $r,s,t$, use the cocycle at $(x+s,r-s,t-r)$ and
+$(s,r-s,t-r)$. Each triple is uniform even for fixed $x$. The difference
+$A_{x,r}(t)-A_{x,s}(t)$ then agrees with a constant in $t$, except on a
+total probability at most $2\lambda$. Consequently $\mathbb
+E_{r,s}d(A_{x,r},A_{x,s})\le2\lambda$. For each $x$ choose $r_x$ giving
+mean distance at most $2\lambda$ from the alternatives, and put
+$F_x=A_{x,r_x}$ up to a constant. Choose this constant for maximal
+agreement with $D_x$, using a mode of the actual differences. The cocycle
+identity at $(x,r,t-r)$ gives $\mathbb E_{x,r} d(A_{x,r},D_x)\le\lambda$,
+so $\Pr_{x,t}(F_x(t)\ne D_x(t))\le3\lambda$.
+
+For every fixed $x,y$ there is the exact telescoping identity
+\[
+       A_{x+y,r}(t)=A_{x,y+r}(t+y)+A_{y,r}(t).
+\]
+Averaging the three distances over $r$, we see that
+$F_x(t+y)+F_y(t)-F_{x+y}(t)$ agrees with a single constant $D_*(x,y)$ on
+at least $1-6\lambda$ of all $t$. For any triple $x,y,z$ use the four
+such equalities for the two associations of the three terms, choosing $t$
+simultaneously by $24\lambda<1$, with the first pair $(x,y)$ evaluated at
+$t+z$. Cancellation gives the exact cocycle equation. Agreement of the
+three $F$'s with their $D$-rows and the original cocycle identity for a
+random triple give total disagreement at most $6\lambda+9\lambda+\lambda=16\lambda$.
+Every mode used is an actual value of a bounded sum of the original
+matrices, so the budget is $O(H)$.
+
+Apply this separately to each provisional $D^i_{A,B}$ with its
+complementary arguments fixed. On a line with error at least $1/100$ set
+the corrected cocycle to zero. The fraction of changed pairs, averaged
+over the fixed arguments, is at most 100 times the original fraction of
+bad triples. Denote these corrected matrices by $D^i_{A,B}$ from now on.
+Then \eqref{eq:E} and \eqref{eq:mixed} still hold on all but the stated
+small fractions by the union bound. In this step all inputs to each
+occurrence of a $D$ in \eqref{eq:E} or \eqref{eq:mixed} have the
+corresponding uniform marginal. All corrected matrices still have the
+stated budget. For each exact cocycle averaging over the third argument
+gives $\partial\phi=D$, and \eqref{eq:slope} follows by additivity.
+
+\subsection{Transferring the mixed identity to the slopes}
+
+We now prove \eqref{eq:theta} without summing any identity across an
+exceptional set. Fix the $j$-pair and other unchanged variables in
+\eqref{eq:mixed}. Move the product sum on its right to the left and call
+the resulting left side $Z$. As a function of the $i$-pair it is an exact
+rational cocycle, since each term is a linear combination of such
+cocycles with coefficients independent of the $i$-variables. For all but
+a small fraction of the fixed choices, \eqref{eq:mixed} gives
+\[
+                          Z=\partial_i D^j_{A,C'}
+\]
+on at least $99/100$ of the $i$-pairs by Markov's inequality. Write
+$\phi_Z(t)=-p^{-1}\sum_u Z(t,u)$. Then $\phi_Z-D^j_{A,C'}$, as a function
+of the single remaining $i$-argument, is additive on at least $99/100$ of
+the pairs. This implies agreement with zero on at least $97/100$ of all
+arguments.
+
+Indeed for any function $f$ with additivity error $\xi<1/6$ into an
+abelian group, $f(x+y)-f(y)$ has a mode of mass at least $1-2\xi$ for
+each $x$. Compare two independent $y,y'$ using the tests at $(x+y',y-y')$
+and $(y',y-y')$. For each pair of increments the three modes needed for
+the telescoping formula occur simultaneously for some $y$, so the mode
+function is additive. It differs from $f$ on at most $3\xi$ of the
+arguments by comparison to the original tests. Here the target is a
+rational vector space and the input is finite, so the additive function
+is zero.
+
+It follows that $\overline{p\phi_Z(t)}=0$ on at least $97/100$ of the
+arguments, since $D^j_{A,C'}$ has denominator prime to $p$. By additivity
+this reduction is identically zero. On the other hand its linear
+coefficient is the left side of \eqref{eq:theta} minus its right side, by
+\eqref{eq:slope} applied to each $i$-cocycle in $Z$. This proves
+\eqref{eq:theta} for the specified fixed choices. The total error is
+bounded by 100 times the error of \eqref{eq:mixed}.
+
+All operations are on polynomially many matrices of polynomial
+size in $X$. The estimates thus give the stated bounds on the
+budgets and failure probabilities, completing the proof.
+\end{proof}

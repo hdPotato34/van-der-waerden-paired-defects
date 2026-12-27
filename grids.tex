@@ -1,0 +1,300 @@
+\section{Changing the sample in a spanning problem}\label{sec:grids}
+
+We first prove three linear algebra estimates. Pairwise independence
+will let us use progressions as samples, later also in a product
+of two copies of the field. In this section all distributions
+have finite support. Covariance means the uncentred second moment.
+A rational matrix has \emph{budget} $B\ge1$ if its maximum absolute
+row sum and one common positive denominator are at most $e^B$.
+It can be used over $\F$ if this denominator is prime to $p$.
+The notation $\pol(X)$ denotes an upper bound by a fixed power
+of $X\ge2$ with absolute exponent, which may vary between occurrences.
+
+\subsection{A covariance normalization}
+
+Let $\mu$ be the law of a vector $z$ in real dimension at most $d$.
+For $\lambda>0$ let $V$ maximize $\mu(V)-\lambda\dim V$ among
+subspaces. One may take a span of vectors in the support. There is
+an invertible linear change of variables on $V$ followed by individual
+positive rescalings so that, setting $z'=0$ off $V$,
+\begin{equation}\label{eq:normalize}
+             |z'|\le1,\qquad \E z'(z')^\top=(\lambda/2) I_V .
+\end{equation}
+If $V=0$ this requires no change. Otherwise minimize
+\[
+  \sum_{z\in V}\mu_z\log(1+z^\top Qz)-(\lambda/2)\log\det Q
+\]
+over positive definite $Q$ on $V$. To see existence, along any
+sequence escaping compact sets pass to a subsequence with convergent
+orthonormal eigenframes, in order of decreasing log eigenvalues
+$s_1,\ldots,s_{\dim V}$. For each nonzero $z$ in the sum, take the
+first limiting eigenvector with nonzero component of $z$, say number
+$i$. The logarithm for this $z$ is at least $s_i^+-O(1)$, with a
+bound depending only on the limiting frame and the finite support.
+The mass with first index at most $i$ is at least $\lambda i$ by
+maximality applied to the orthogonal complement inside $V$ of the
+first $i$ limiting eigenvectors. Summation by parts gives a lower
+bound $(\lambda/2)\sum_i|s_i|-O(1)$ for the objective. At a minimum
+differentiate and conjugate by $Q^{1/2}$. This gives
+\eqref{eq:normalize} for $z'=Q^{1/2}z/\sqrt{1+z^\top Qz}$ on $V$.
+
+Suppose each input has an indexed list of at most $l$ real vectors,
+padded with zeros. Use for $\mu$ a uniform list entry at a random
+input. The empirical covariance of the transformed lists at $h$
+pairwise independent inputs has expected squared Frobenius error
+at most $1/h$ by the norm bound. Thus with probability at least
+$1-64/(\lambda^2 h)$ the error in Frobenius norm is below $\lambda/8$.
+In particular the sampled \emph{original} lists then span $V$, since
+the transformed entries come from inside $V$ and span it. A fresh
+input has its full list in $V$ except with probability at most
+$l\lambda d$, by comparison with the entire space. We will also use
+this with rational vectors. Containment in the span of a finite list
+of rational vectors is unchanged by extending scalars to $\R$.
+
+\subsection{One fixed target}
+
+\begin{lemma}\label{lem:fixed}
+Let $W$ be a fixed list of at most $L$ field elements and $U_x$
+a list of at most $L$ at each input $x$. Recovery at budget $b\ge1$
+means expression of each target entry by a rational row of budget
+$b$ on the sampled lists, evaluated in $\F$. Suppose $l\ge1$
+independent samples give recovery with probability at least
+$\gamma>0$. Set $X=2Ll(1+b)/\gamma$, $L\ge1$.
+For an absolute $C$ there are $h,b'\le X^C$ such that if
+$\log p\ge X^C$, the following holds. For $H\ge h$ pairwise
+independent samples, except with probability at most $X^C/H$,
+$h$ independent uniform indices of those samples give recovery
+at budget $b'$ with conditional probability at least $0.99$.
+\end{lemma}
+
+\begin{proof}
+Take $N=\lceil100L(l+1)^2/\gamma\rceil$ independent samples,
+padding lists to $L$. On the $L(N+1)$ positions of $W$ and these
+lists take the rational vector space modulo the span of integral
+relations of absolute sum at most $\exp(3b+2)$ holding on the field
+entries. All successful recoveries at budget $b$ from $l$ of the
+lists hold in this quotient, by clearing the row denominators.
+
+Let $a_i$ be the expected dimension added by sample $i+1$ to the
+span of the target and the first $i$ samples in this random quotient.
+By exchangeability and decreasing marginal dimensions $L\ge
+a_0\ge\cdots\ge a_{N-1}\ge0$. Modulo the first $i$ lists and
+the target, the expected excess of the sum of dimensions of
+the next $l$ lists over their joint dimension is
+$l a_i-\sum_{j=0}^{l-1}a_{i+j}$. The sum of these deficits over
+$0\le i\le N-l$ is at most $l^2 L$ by telescoping. For some fixed
+$i$ the deficit is zero except with probability at most $\gamma/4$,
+by integrality. Fix the prefix $B$ consisting of the target and the
+first $i$ samples, leaving conditional probability at least
+$3\gamma/4$ that the next $l$ samples recover $W$ and form a direct
+sum modulo this prefix.
+
+On this event write one target entry as $w=\sum_{j=1}^l a'_j U_{x_j}$,
+using the next samples. Each summand separately lies in the span
+of $B$ in the random quotient. Thus
+\[
+                         a'_j U_{x_j}=u_j B
+\]
+there, with $u_j$ of budget $b_1=\pol(X)$. Indeed use independent
+short integral relations of the quotient together with independent
+prefix coordinate rows and solve by a nonsingular minor. Logarithms
+of the cleared numerators and determinants are
+$O(L(N+1)(b+\log(2L(N+1))))$. These identities therefore hold in
+the field as well for the stated size of $p$.
+
+Now take a \emph{fixed} rational space on the positions of $B$
+modulo the span of integral relations of absolute sum at most
+$\exp(4(l+1)(b_1+1))$ holding there in the field.
+Writing $e_w$ for the corresponding coordinate, $e_w=\sum_j u_j$
+in this space by clearing denominators. For each input $x$ take
+all rows $u$ of budget $b_1$ such that $uB=a U_x$ in the field for
+some row $a$ of budget $b$. Choose a basis of their images from
+these rows, saving the witnesses $a$, and pad it with zeros to
+$d=|B|$. Let $Z_x$ be this list of images. It follows that
+\[
+ \PP_{x_1,\ldots,x_l}
+ \big(\text{all target coordinates belong to the span of the }
+                        Z_{x_j}\big)\ge\gamma/2 .
+\]
+The trailing samples in the original quotient were only used
+to witness existence of the $u_j$.
+
+Apply \eqref{eq:normalize} to these lists with
+$\lambda=\gamma/(4ld^2)$. Every subspace missing a target
+coordinate has outside mass at least $\gamma/(2ld)$ by the last
+display and a union bound. Therefore $V$ contains all target
+coordinates. Except with probability $64/(\lambda^2H)$ the empirical
+covariance has Frobenius error less than $\lambda/8$. Given such a
+list, take $h=\lceil10^4/\lambda^2\rceil$ independent uniform indices.
+Their covariance differs from the empirical one by less than
+$\lambda/8$ except with probability $64/(\lambda^2 h)<0.01$.
+The resulting lists then span $V$ and hence every target.
+Express each target using at most $d$ chosen rows and independent
+integral relations of the fixed space. Solving by minors in dimension
+$d$ and substituting the stored witnesses gives budget $\pol(X)$
+over the field, which proves the lemma.
+\end{proof}
+
+\begin{cor}\label{cor:cross}
+Fix $t\in\F$ and lists $\Lambda(y)$ of length at most $L$ for all $y\in\F$.
+Assume that with independent uniform $u_i,v_j$ for $1\le i,j\le l$ the list at
+$t$ is recoverable at budget $b$ from the lists at
+\[
+t-u_i,\qquad t-v_j,\qquad t-u_i-v_j
+\]
+with probability at least $1/2$. Put $Y=2Ll(1+b)$. There are $h_1,h_2,b_2\le
+Y^C$ such that for any $H\ge Y^C$, $\log p\ge Y^C$, the following holds
+outside a fraction at most $Y^C/H$ of independent uniform steps $d,e$ in $\F$.
+
+Take independent uniform origins $u,v$ in $\F$, and independent lists $I,J$ of
+$h_1,h_2$ independent uniform indices in $[H]=\{0,\ldots,H-1\}$ respectively.
+With conditional probability at least $1/100$ given $d,e$ we have recovery at
+budget $b_2$ from the lists at
+\begin{equation}\label{eq:cross}
+t-u+i d,\qquad t-v+j e,\qquad t-u-v+i d+j e
+                                            \quad(i\in I,\ j\in J).
+\end{equation}
+Here assume $H\le p$ to ensure pairwise independence in the progressions. The
+proof works also when some lists are empty after padding.
+
+\end{cor}
+
+\begin{proof}
+Indeed a fraction at least $1/3$ of the original column lists $(v_j)_j$ leave
+success probability at least $1/4$ over the original rows. For each such
+column list, apply Lemma~\ref{lem:fixed} with $W=\Lambda(t)$ and row group at
+$u_i$ consisting of the lists at $t-u_i$, $t-u_i-v_j$ for all $j$ and the
+fixed lists at $t-v_j$. The group length is at most $(2l+1)L$. The $H$ row
+samples $u-id$ are pairwise independent on uniform $u,d$. Use the same bounds
+on $h_1$ and budget for all good column lists, increasing the sample size to a
+common integer as needed. This is possible by the stated proof or monotonicity
+under extra samples. For each such column list the fraction of $u,d$ for which
+the conditional success over the short index list is below $0.99$ is at most
+$Y^{O(1)}/H$.
+
+By Markov's inequality, except for at most $Y^{O(1)}/H$ of $d$, the
+probability over the original columns and uniform $u$ of a good column list
+but such a bad row sample is at most $1/100$. For each remaining $d$ the mean
+success over $u,I$ and the original columns is at least $0.99(1/3-1/100)>0.3$.
+Thus at least $1/5$ of $u,I$ leave success probability at least $1/10$ over
+the original columns. Holding those row lists fixed, apply
+Lemma~\ref{lem:fixed} to the columns with the roles reversed, using groups of
+length at most $(2h_1+1)L$. The same calculation with $v-je$ produces
+$h_2,b_2$ and, except for at most $Y^{O(1)}/H$ of $e$ at this $d$, the mean
+success over $u,I,v,J$ is at least $0.99(1/5-1/100)$. This exceeds the claimed
+lower bound. All applications involve only a constant number of polynomial
+increases.
+\end{proof}
+
+\subsection{Rank on a grid with a shared direction}
+
+\begin{lemma}\label{lem:grid}
+Let $J$ be prime, $G=\mathbb F_J^d$ with $d\ge1$ and $N=|G|$. Put a list
+$Z(x)$ of $L\ge1$ real vectors at each $x\in G^n$, $n\ge1$, allowing zeros.
+Suppose that on every coordinate line the rank is at most $r$, and for some
+$0<\tau\le1$ every linear functional which is nonzero on an entry of the line
+is nonzero on an entry at at least $\tau N$ positions of that line. The
+coordinate here is one entire element of $G$.
+
+Suppose that for every $c_1,\ldots,c_n,u\in G$ the rank on
+\[
+(c_i+t_i u)_{i=1}^n,\qquad
+                   (t_1,\ldots,t_n)\in\{0,\ldots,h-1\}^n
+\]
+is at most $K$, where $1\le h\le J$. Then the rank $D$ of all entries
+satisfies
+\[
+D-K\le n\sqrt{rL/(\tau h)}\,D .
+\]
+In particular $D\le 2K$ when $h\ge4n^2 rL/\tau$. The same assertion holds for
+rational spans after extension of scalars, with the line hypothesis over the
+reals. Checking that hypothesis by rational linear dependencies suffices.
+
+\end{lemma}
+
+\begin{proof}
+
+Work in the real span of the vectors and take $D>0$, since otherwise the
+assertion is immediate. Use coordinates in $\R^D$. Index every occurrence
+separately, even for repeated vectors. Denote the vectors by $v_a$. For a
+uniformly chosen basis among the indexed subsets of size $D$, let $p_a$ be the
+probability of inclusion of $a$. If $a$ lies on a coordinate line $\mathcal
+L$, then
+\begin{equation}\label{eq:bex}
+\tau N p_a\le \sum_{b\in\mathcal L}p_b,
+\end{equation}
+where the sum uses all entries on the line. Indeed from any basis containing
+$a$, removing $a$ leaves a hyperplane missing $v_a$. At least $\tau N$
+possible replacements lie on the line by hypothesis. For a fixed replacement
+$b$ the map on the bases making this exchange is injective into the bases
+containing $b$. This includes the possible replacement by $a$ itself. Count
+all the choices and divide by the number of bases.
+
+There are vectors $w_a$ in $\R^D$ with
+\begin{equation}\label{eq:frame}
+\sum_a w_a w_a^\top=I_D,\qquad |w_a|^2=p_a,
+\end{equation}
+such that no subset has higher rank than before. To prove this define, for
+real parameters $s_a$,
+\[
+M(s)=\sum_a e^{s_a}v_a v_a^\top,\qquad
+       f(s)=\log\det M(s)-\sum_a p_a s_a .
+\]
+The matrix is positive definite. By Cauchy--Binet the determinant is a sum
+over bases of their squared determinants times $\exp(\sum_{a\in B}s_a)$. Hence
+$f$ is bounded below by the average of the logarithms of the squared
+determinants over the bases. The logarithm of this exponential sum has bounded
+Hessian, since its second directional derivative in a unit direction is the
+variance of the sums over basis positions in this direction, at most $D$. Thus
+there is a sequence with gradient of $f$ tending to zero. Otherwise steps of
+minus the gradient divided by $D$ would give a fixed positive decrease at
+every step.
+
+At every $s$ the vectors $w_a(s)=e^{s_a/2}M(s)^{-1/2}v_a$ give the first
+identity of \eqref{eq:frame}, and the partial derivatives of $f$ are
+$|w_a(s)|^2-p_a$. Take a convergent subsequence of the whole finite array
+along the sequence just chosen, possible since all norms are at most one. Its
+limit gives \eqref{eq:frame}, and no rank increases by continuity of minors.
+We will not need any converse rank assertion for these limiting vectors.
+
+\paragraph{Sampling the weighted array.}
+
+For each $x$ set
+\[
+C_x=\sum_{a\text{ at }x} w_a w_a^\top.
+\]
+Write $\overline C_{\mathcal L}$ for the mean over a coordinate line. By
+\eqref{eq:bex} and \eqref{eq:frame}, on that line
+\[
+\operatorname{tr} C_x\le (L/\tau)\operatorname{tr}\overline C_{\mathcal L},
+ \qquad
+   \E_{x\in\mathcal L}\|C_x\|_{\rm HS}^2
+                \le (L/\tau)(\operatorname{tr}\overline C_{\mathcal L})^2 .
+\]
+Indeed the squared Frobenius norm is bounded by the squared trace. For $h$
+pairwise independent uniform samples on the line, let $C'$ be their mean. Then
+\[
+\E \sup_P |\operatorname{tr}P(C'-\overline C_{\mathcal L})|
+                  \le\sqrt{rL/(\tau h)}
+                                    \operatorname{tr}\overline C_{\mathcal L},
+\]
+where $P$ ranges over all orthogonal projections. Pairwise independence gives
+the variance bound for the Frobenius error, and compressing $P$ to the support
+of the line gives Frobenius norm at most $\sqrt r$.
+
+Now take independent uniform $c_1,\ldots,c_n,u$ and let $C_*$ be the mean over
+the indicated sample. Put $\overline C=I_D/N^n$ for the full mean. Replace the
+averages one coordinate at a time. After bringing the supremum inside the
+average over the other coordinates, they are independent uniform even
+conditional on $u,c_i$ of the current axis, by their own uniform starting
+points. Thus the preceding line estimate applies and its right hand side
+averages to $\sqrt{rL/(\tau h)}D/N^n$. Here $c_i+t u$ are pairwise independent
+as $t$ ranges through the distinct indices. Summing gives
+\[
+\E\sup_P|\operatorname{tr}P(C_*-\overline C)|
+                          \le n\sqrt{rL/(\tau h)}D/N^n .
+\]
+For each sample take $P$ to be the projection off its span, which has
+codimension at most $K$ by the no-rank-increase property. Then the left side
+is at least $(D-K)/N^n$. This proves the lemma.
+\end{proof}

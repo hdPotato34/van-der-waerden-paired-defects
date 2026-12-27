@@ -1,0 +1,313 @@
+\section{Doubling the number of controlled arguments}\label{sec:restrict}
+
+Each defect term carries two auxiliary field quantities.
+One is the factor multiplying its rational cocycle. The other
+is the slope of that cocycle. We can control the term if
+\emph{either} quantity has a small phase at the current step.
+
+\begin{prop}\label{prop:quiet}
+Let $P\colon\F^n\to\mathbb F_p^L$ satisfy the addition tests of
+\eqref{eq:packet} at budget $b\ge2$, on every slice law from the original
+symmetric cores $S_i$ of size at most $s\ge1$, with failure probability
+at most $\delta$, as in Section~\ref{sec:array}. Use $m\ge1$ independent
+uniform inputs $u_{ij}$ on each axis, $d=mn$, and
+\[
+   0<\alpha\le1/4,\qquad
+   X=2^d(n+1)(m+s+30)^n (L+1)/\alpha .
+\]
+Suppose $\mathcal E\subseteq\mathbb F_p^d$ has density at least $\alpha$.
+For a sufficiently large absolute $C$, under
+\begin{equation}\label{eq:quiet1}
+               \delta\le X^{-C},\qquad
+               \log p\ge X^{C\log(2n)} b^C,
+\end{equation}
+there is a physical box $\mathbf o+v[W]^d$, $v,W$ positive integers, with
+\[
+           vW\le p,\qquad W\ge p^{1/X^{C\log(2n)}},
+\]
+in which a subset of $\mathcal E$ has relative density at least
+\[
+                         \exp(-X^{C\log(2n)} b^C).
+\]
+At every point of that subset all entries $\xi$ of all the packets
+\[
+                 P(t),\qquad t_i\in S_i\cup\{u_{ij}:1\le j\le m\}
+\]
+satisfy $\|v\xi/p\|\le W^{-6}$. The budget $b$ enters the size and
+density conditions with an absolute exponent.
+
+\end{prop}
+
+\begin{proof}
+Suppose on one line a scalar $F\colon\F\to\F$ satisfies
+\begin{equation}\label{eq:quiet2}
+          F(x+y)-F(x)-F(y)=\sum_{\nu=1}^q A_\nu\overline{D_\nu(x,y)}
+\end{equation}
+except on a fraction $\lambda<1/6$ of pairs. Here $A_\nu\in\mathbb F_p$
+are fixed along the line, and $D_\nu$ are exact rational cocycles with
+joint budget $H\ge2$ at each pair and all denominators prime to $p$.
+Include any required signs in $D_\nu$. Put
+\[
+    \phi_\nu(t)=-\frac1p\sum_yD_\nu(t,y),\qquad
+                     \overline{p\phi_\nu(t)}=t\theta_\nu .
+\]
+The second equality follows from $\partial\phi_\nu=D_\nu$. The absolute
+values of the $\phi_\nu$'s are at most $e^H$.
+
+\paragraph{Agreement and denominators.}
+
+Consider the quotient of $\mathbb F_p\oplus\mathbb Q^q$ by the subgroup
+\[
+            \left\{\big(\sum_\nu A_\nu\overline{r_\nu},r\big):
+                 r\in\mathbb Q^q,\quad
+                 r\text{ has denominator prime to }p\right\}.
+\]
+The image of $(F(t),\phi(t))$ is additive on at least $1-\lambda$ of the
+pairs. By the mode argument in Section~\ref{sec:defects} it agrees with
+an additive function outside a fraction $3\lambda$ of $t$. Thus for any
+integer coefficients $c_j$ and arguments $t_j$ in the agreement set, if
+$\sum_j c_j t_j=0$ in the field then
+\begin{equation}\label{eq:quiet3}
+ \begin{aligned}
+      R&=\sum_j c_j\phi(t_j)\text{ has denominator prime to }p,\\
+      \sum_j c_j F(t_j)&=\sum_\nu A_\nu \overline{R_\nu}.
+ \end{aligned}
+\end{equation}
+
+Let $d(t)$ be the part prime to $p$ of the joint denominator of
+$\phi(t)$. We have $\mathbb E_t\log d(t)\le6H$. Indeed for each $\ell\ne
+p$ and $a\ge1$ take the quotient of the rational vectors by the subgroup
+with denominator exponent at $\ell$ less than $a$. This quotient has no
+nonzero element annihilated by $p$, since multiplication by $p$ preserves
+the exponent at $\ell$. The additivity failure of $\phi$ in this quotient
+is the probability that $D$ is nonzero there. By the same mode argument,
+the probability that $\phi$ is nonzero is at most six times the failure
+probability, trivially also for failure at least $1/6$. Sum with weights
+$\log\ell$ over all $\ell,a$. Every exponent of the joint denominator of
+$D$ is thereby counted with its logarithmic weight, giving the claim.
+
+Fix a small $0<\beta\le1/4$. Off an additional fraction $\beta$ we have
+$d(t)\le \exp(6H/\beta)$. Since $p\phi(t)$ has denominator prime to $p$,
+write
+\[
+ \phi_\nu(t)=\frac{m_\nu(t)}{d(t)}
+             +\frac{r_\nu(t)}{p d(t)},\qquad
+      r_\nu(t)=[d(t)\theta_\nu t]_p\in\{0,\ldots,p-1\}.
+\]
+Here $m_\nu(t)$ is an integer of modulus at most $1+d(t)e^H$, by the
+definition of $\theta_\nu$. Record $d(t)$, the $m_\nu(t)$ and the bins
+$\lfloor8r_\nu(t)/p\rfloor$. The logarithm of the number of descriptions
+is $O((q+1)(H+1)/\beta)$.
+
+\paragraph{A three-point estimate.}
+
+Take any integer step $v$, a progression $t_z=o+vz$ of length $N$, and
+any hits having the same description and agreement. Write $d_0$ for their
+common $d(t)$. Assume for each $\nu$ that
+\begin{equation}\label{eq:quiet4}
+          \|v A_\nu/p\|\le\gamma
+                       \quad\text{or}\quad
+          \|v\theta_\nu/p\|\le\gamma,\qquad
+                                  N d_0\gamma<1/8.
+\end{equation}
+These two choices may vary with $\nu$. For any three hit indices
+$z_1,z_2,z_3$, take the cyclic coefficients $c_1=z_2-z_3$, $c_2=z_3-z_1$,
+$c_3=z_1-z_2$. They annihilate constants and the index, so
+\eqref{eq:quiet3} applies.
+
+For a $\nu$ using the second option in \eqref{eq:quiet4}, the difference
+$r_\nu(t_z)-r_\nu(t_{z'})$ is congruent to $(z-z')d_0[v\theta_\nu]_{\rm
+least}$ modulo $p$. Both sides have modulus at most $p/8$, by the
+recorded bin and \eqref{eq:quiet4}. Hence the difference is exactly this
+integer. The corresponding $\phi_\nu$ is affine in the indices on the
+hits, so $R_\nu=0$.
+
+For every other $\nu$, $d_0 R_\nu$ is integral by \eqref{eq:quiet3} and
+the displayed form of $\phi_\nu$. It has modulus at most $3N d_0 e^H$.
+Thus \eqref{eq:quiet3} gives
+\begin{equation}\label{eq:quiet5}
+        \left\|\sum_{j=1}^3 c_j d_0\,v F(t_{z_j})/p\right\|
+                       \le 3N q d_0 e^H\gamma .
+\end{equation}
+This three-point estimate is all that is needed for multilinear
+interpolation. Any common integer multiple of $d_0$ works with the
+corresponding change in its bound.
+
+\paragraph{One joint description.}
+
+Use Proposition~\ref{prop:defects} to accuracy a sufficiently small fixed
+inverse power of $X$. Consider all scalar entries of $E_A(t_A)$ and
+$\theta^i_{A,B}(t_{A\setminus(B\cup\{i\})})$ there, substituting any one
+of the $m$ starting arguments for each active variable. The arity of the
+resulting function is the size of this active set. There are at most
+$X^{O(1)}$ scalar entries including all choices. For example $\sum d_A\le
+L(s+10)^n$, and the number of assignments of starting positions per
+active set is at most $m^n$.
+
+On a line in an active coordinate of any of these entries, the rule
+\eqref{eq:E} or \eqref{eq:theta} has exactly the form \eqref{eq:quiet2}.
+The field factor $A_\nu$ is an entry of a member of our collection, fixed
+on this line. The slope $\theta_\nu$ is an entry, up to sign, of a member
+of the same collection by \eqref{eq:slope}. If the original arity is
+$r\ge1$, their two arities add to $r-1$. Indeed the rational and field
+factors in each product have disjoint argument sets, and passing from the
+rational factor to its slope drops the moving argument. This applies to
+both orders of matrix multiplication in \eqref{eq:theta}. Use one zero
+term if an entry has no terms. The number of scalar terms $q$ is
+polynomial in $X$, and the joint budget $H$ after combining denominators
+is at most $(Xb)^{O(1)}$.
+
+Each free argument uses the independent uniform marginal on this line. By
+the probability guarantee in Proposition~\ref{prop:defects} and Markov's
+inequality we can discard the lines of error at least $1/6$ for each use,
+and then discard the agreement exceptions and denominator exceptions on
+the line, using $\beta=X^{-C_1}$ for sufficiently large absolute $C_1$.
+Also impose all recoveries of the original packet entries by the $E$'s as
+in Proposition~\ref{prop:defects}. The sum of the losses is at most
+$\alpha/2$, since all required assertions number at most a fixed
+polynomial in $X$. Here the prescribed error parameter in
+Proposition~\ref{prop:defects} can be taken as $X^{-C_2}$ even if $m$ is
+large, by using that value for its tolerance and noting that its new size
+parameter is at most $X^{O(1)}$. Thus \eqref{eq:quiet1} with an absolute
+exponent suffices.
+
+Record the line data at every selected argument, and the rational reconstruction matrices, including common
+denominators, for all recoveries. The log number of joint descriptions is
+at most $(Xb)^{O(1)}$. Fix one description on a subset $\mathcal D$ of
+$\mathcal E$ of density at least $e^{-A}$, with $A=(Xb)^{C_3}$ for a
+sufficiently large absolute $C_3$. Use $D$ for the product of all $d_0$
+in this description, and $D_*$ for the product of all packet
+reconstruction denominators. Both are at most $e^A$. Increase $C_3$ so
+the coefficient costs $3q D e^H$ and the absolute row sums of the
+integral reconstructions after multiplication by $D_*$ are also at most
+$e^A$. All these choices are independent of any later step.
+
+\paragraph{One stage of restriction.}
+
+On a physical box $\mathbf o+v[N]^d$, $vN\le p$, use a subset of the hits
+of $\mathcal D$ of relative density at least $e^{-B}$. Suppose all
+entries of arities through $k$ have
+\[
+                  \|v\xi/p\|\le \gamma=N^{-q_0},
+                   \qquad q_0=20(d+1)
+\]
+on this subset. We advance to arities through $\min(n,2k+2)$. We start
+separately by treating arity zero, which consists of constants.
+
+For each new entry $F$ use the phase $f=DvF/p$. On the hits of every
+coordinate line it satisfies
+\begin{equation}\label{eq:quiet6}
+          \left\|\sum_{j=1}^3 c_j f(z_j)\right\|\le N e^A\gamma
+\end{equation}
+for the cyclic coefficients given above. Inactive lines give constant
+phases. Otherwise all hypotheses of the three-point estimate hold by the
+description. Since the two auxiliary arities in any term add to at most
+$2k+1$, at least one is at most $k$. It has the required bound at one hit
+and is constant on the line. Hence \eqref{eq:quiet4} applies for that
+term, using $Ne^A\gamma<1/8$ as verified below. Multiplying
+\eqref{eq:quiet5} by $D/d_0$ proves \eqref{eq:quiet6}. At the initial
+constant stage \eqref{eq:quiet6} holds with zero error.
+
+Use nearby interpolation anchors with
+\[
+       T=\lceil4d e^{3^d B}\rceil,\qquad B'=3^d B+\log 2 .
+\]
+For $N\ge T$, we obtain a subset of relative density at least $e^{-B'}$,
+an integer $1\le r_0\le(2T)^d$, and real multilinear polynomials $P_f$
+for which
+\begin{equation}\label{eq:quiet7}
+                 \|r_0 f-P_f\|\le (4N)^d e^A\gamma
+\end{equation}
+on this subset. 
+
+To verify the interpolation, partition each index interval into
+pieces of lengths in $[T,2T)$. On axis $i$ choose one such piece
+proportionally to length and two independent uniform anchors $a_i,b_i$
+in it. Independently take $z_i$ uniform on $[N]$.
+For nonnegative $g$ on one axis we have
+$\E g(a_i)g(b_i)g(z_i)\ge(\E g)^3$ by averaging the squared
+means on the pieces. Apply this successively to the product of the
+hit indicators in the other variables, using Jensen's inequality on
+the cube of the mean at each stage. The probability of all $3^d$
+hits is at least $e^{-3^d B}$. Ties in any pair of anchors cost
+at most $d/T$. Fix anchors, ordered $a_i<b_i$, retaining at least
+$e^{-B'}$ of the $z$'s with all grid hits.
+
+Take $r_0=\prod_i(b_i-a_i)$. In a single coordinate, \eqref{eq:quiet6} gives
+\[
+   (b_i-a_i)f(z_i)=(b_i-z_i)f(a_i)+(z_i-a_i)f(b_i)
+\]
+modulo one with error at most $Ne^A\gamma$. Apply this along
+successive axes. At stage $i$ the preceding interpolation terms
+have absolute coefficient sum at most $(2N)^{i-1}$ and the unused
+anchor differences have product at most $N^{d-i}$. The total
+error is at most $(4N)^d e^A\gamma$. Lifting the $2^d$ final
+corner phases to any real representatives gives the real
+multilinear interpolation polynomial. This proves \eqref{eq:quiet7} using
+integer multipliers throughout.
+
+Take $E_0=2^{O(d)}(2+L_0)^{O(1)}\le X^{O(1)}$, with constants as in
+Lemma~\ref{lem:flatten}, $L_0$ the total number of scalar entries under
+consideration, and $E_0\ge4$. Use
+\[
+                  W_0=\lfloor N^{1/E_0}\rfloor,\qquad
+                  N'=\lfloor W_0^{1/q_0}\rfloor .
+\]
+This produces a box in the indices of step $e\le\sqrt N$ and side
+$2W_0-1$ on which all $\|eP_f\|\le W_0^{-6}$, retaining relative density
+at least $e^{-B'}/2^{d+5}$. Set $v'=v D r_0 e$. By \eqref{eq:quiet7} on
+the retained hits
+\[
+          \|v' F/p\|\le W_0^{-6}+\sqrt N(4N)^d e^A N^{-q_0}
+                              \le 2W_0^{-6}\le (N')^{-q_0}.
+\]
+Earlier entries enjoy the same final bound by direct multiplication by $D
+r_0 e$.
+
+Split each index interval of this last box into residue chains modulo $D
+r_0$ and cover each chain by blocks of length $N'$ with multiplicity at
+most two. Here $D r_0\le W_0^{1/4}$, so the chains suffice. Some product
+of these blocks has density at least $e^{-B'}/2^{2d+5}$. This realizes
+the step $v'$ with $v'N'\le vN$, since $D r_0N'\le W_0$ and $e\le\sqrt
+N$. The new value of $B$ can be taken as
+\[
+                         3^d B+(2d+6)\log 2 .
+\]
+
+\paragraph{Width, density and recovery.}
+
+Start on $[p]^d$ at $v=1$, $B=A$, treating arity zero. The next allowed
+arities are $2,6,14,\ldots$ until all arities through $n$ are covered.
+There are at most $2+\lceil\log_2 n\rceil$ stages including the constant
+stage. All the density costs $B,B'$ and the logarithms of $T,D,D_*,r_0$
+are bounded by
+\[
+                   B_{\max}=2^{C_4d\log(2n)}(A+1)
+\]
+for sufficiently large absolute $C_4$. The estimates used at each stage
+hold whenever
+\[
+           \log N\ge 100 E_0(B_{\max}+E_0+q_0+1).
+\]
+In particular $\log W_0\ge(\log N)/(2E_0)$ covers the size needed for
+simultaneous flattening, including the condition $\log W_0\ge E_0+B'+1$.
+It gives $D r_0\le W_0^{1/4}$, and the second term of the error bound at
+each stage is then at most $N^{-8}$. The floor in $N'$ gives $\log
+N'\ge(\log N)/(4q_0 E_0)$. Since the total loss in log width is at most
+\[
+                 (4q_0 E_0)^{2+\lceil\log_2 n\rceil}
+                               \le X^{O(\log(2n))},
+\]
+\eqref{eq:quiet1} ensures all required sizes, including the final lower bound on $\log N$.
+
+In the final box all original packet entries at the required inputs
+satisfy $\|D_* v\xi/p\|\le e^A N^{-q_0}$ on the retained hits by the
+reconstruction from the fixed description. Split the index intervals into
+residue chains modulo $D_*\le e^A\le N^{1/4}$. Cover each by blocks of
+length $W=\lfloor\sqrt N\rfloor$ with multiplicity at most two. On some
+product the relative density is at least $e^{-B}/2^d$. This gives the
+required physical step $D_*v$, with $D_*vW\le vN\le p$, and the phase
+error is at most $W^{-6}$. The log width loss in this final restriction
+is at most three. Increasing the absolute $C$ in the proposition verifies
+the stated conclusions.
+\end{proof}

@@ -1,0 +1,195 @@
+\section{Orienting the lists on a line}\label{sec:orient}
+
+In this section and the next three, $P$ denotes any packet
+satisfying the addition tests \eqref{eq:packet} with high probability.
+The notation $L$ will refer to its own length. We first find a change
+of coordinates on a single line under which the coefficients $U,V$
+of the moving arguments can be taken to be the identity.
+A few more fixed arguments on that line are allowed.
+We will need the orientation only at uniformly distributed
+arguments and independent pairs.
+
+\subsection{Short relations on actual field entries}\label{sec:shortr}
+
+For a list $Z$ of $N$ field elements define
+\begin{equation}\label{eq:rationalV}
+ V_H(Z)=\Q^N\big/
+ \operatorname{span}_{\Q}\{u\in\Z^N: |u|_1\le e^H,\ u Z=0
+                                             \ \text{in }\F\}.
+\end{equation}
+We treat the positions as vectors in this quotient.
+A true rational relation of budget $H/2$ holds there, by clearing
+its denominator. Conversely a relation of budget $H'$ holding
+in the space holds also on the field entries if
+\begin{equation}\label{eq:minor}
+          \log p>C(N+1)(H+H'+\log(2N)).
+\end{equation}
+Indeed express the row on a basis of the defining integral
+relations by a nonsingular minor. Logarithms of the cleared
+numerators and denominator are bounded by the right side of
+\eqref{eq:minor}. This gives a valid reduction of the identity.
+The same estimate gives coordinates on any basis chosen from
+the list by adjoining the corresponding unit rows to the basis
+of relations. We use reduction only for such bounded expressions.
+For matrices of polynomial size, a bounded number of minor solves,
+products and additions preserves polynomial budgets, by clearing
+all denominators at each operation.
+
+\subsection{Four random pivots}
+
+\begin{lemma}\label{lem:orient}
+On a line let $P(t)$ be a column of $L\ge1$ field elements for
+each $t\in\F$. Write $C$ for the column at at most $s$ core
+arguments, $s\ge1$. Suppose that at all but a $\delta$ fraction
+of pairs there is an identity
+\begin{equation}\label{eq:oneblock}
+               P(t+u)=A P(t)+B P(u)+D C
+\end{equation}
+at combined rational budget $b\ge2$. Put
+$Z_0=10+(s+1)(L+1)/\tau$ with $0<\tau<1/100$.
+Suppose $\delta\le Z_0^{-C_0}$ and $\log p\ge(Z_0b)^{C_0}$ for
+a sufficiently large absolute $C_0$.
+
+Write $U(t)$ for the stack of $P(t),P(-t)$. With probability
+at least $1-\tau$ four independent uniform pivots have the
+following property. Adjoin $U$ at these arguments to $C$ to
+form $\Gamma$. There are columns $Q(t)$ of length $2L$, with
+rational matrices of budgets $\pol(Z_0b)$ such that, evaluated
+in $\F$,
+\begin{equation}\label{eq:oriented}
+ \begin{aligned}
+     Q(t)&=T_t U(t) &&(t\in\F),\\
+     U(t)&=V_t Q(t)+F_t\Gamma &&\text{except on $\tau$ of $t$},\\
+     Q(t+u)&=Q(t)+Q(u)+D_{t,u}\Gamma
+                        &&\text{except on $\tau$ of pairs}.
+ \end{aligned}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Use \eqref{eq:oneblock} at $(t,u),(t+u,-u),(t+u,-t)$
+and their negatives. Except on $6\delta$ of the pairs, any
+one of $U(t),U(u),U(t+u)$ has a formula on the other two
+and $C$. Fix choices for each pair and take zero matrices
+on failures.
+
+\paragraph{Temporary samples.}
+Put $\epsilon=\tau/10^5$ and $K=\lceil1000L/\epsilon\rceil$.
+Take a list $X$ consisting of $C$ and $U$ at $K$ independent
+uniform arguments. Its length $N$ is at most $Ls+2LK$.
+We will replace one of three designated arguments by its sum
+with one or both of the others. The resulting samples have the
+same law. When the needed formulas hold there are substitutions
+of the entries in both directions. Each uses at most two stages
+of the symmetric formulas on one block of $2L$ rows. The budgets
+are polynomial in $Z_0b$, including common denominators.
+
+For $D_0=\pol(Z_0b)$ large enough, substitution carries relations
+defining \eqref{eq:rationalV} at threshold $H\ge D_0$ into
+relations at $H+D_0$. Indeed multiply by the single substitution
+denominator and use the absolute row sum bound. The compositions
+act as the identity at threshold $D_0$ since their errors are
+short true relations. So are the differences for alternative
+expressions of the same sum. Among $H=jD_0$, $1\le j\le
+\lceil 2N/\epsilon\rceil$, choose a single threshold at which
+$V_H(X)\to V_{H+D_0}(X)$ is an isomorphism except with probability
+at most $\epsilon$. This follows by telescoping expected dimensions.
+The estimate holds on each modified sample as well. Where both
+dimensions stabilize and the formulas are available, the substitutions
+give inverse isomorphisms at threshold $H$.
+
+In $V_H(X)$ let $u_j$ be the expected dimension added to the span
+of $C$ and the first $j$ signed lists by the next list. By
+exchangeability and decreasing marginal dimensions these numbers
+decrease from at most $2L$ to at least zero. For some $k\le K-3$
+we have $2u_k-u_{k+1}-u_{k+2}\le\epsilon$ by summation.
+This is the expected deficit from direct sum for the next three
+lists modulo the prefix of $C$ and the first $k$ lists. Thus
+the three spaces form a direct sum there except with probability
+$\epsilon$. Designate these three arguments and require the same
+conclusion on each modified sample.
+
+\paragraph{Graph comparison.}
+Write $a,t,u$ for the three arguments. Require both dimension
+conditions on all ten samples and the symmetric formulas for each
+ordered pair of distinct positions or of a sum of two positions
+and the remaining position, in either order. Each of the twelve
+pairs is uniform. The failure probability is at most
+$20\epsilon+72\delta<\tau/1000$.
+
+On success work modulo the prefix in the common quotient.
+Write $p(x)$ for the images of $U(x)$ and $V(x)$ for their span,
+using substitution for sums. For two distinct positions $x,y$
+among $a,t,u$ write
+\[
+ \begin{aligned}
+ p(x+y)&=A p(x)+B p(y),\\
+ p(x)&=D' p(x+y)+E' p(y),\\
+ p(y)&=F' p(x+y)+G' p(x).
+ \end{aligned}
+\]
+Inside the direct sum $V(x)\oplus V(y)$ the space $V(x+y)$ projects
+isomorphically onto each summand by the reverse formulas and
+independence on the modified samples. The graph map takes
+$p(x)$ to $T_{xy}p(y)$ for $T_{xy}=D'B$, and its inverse takes
+$p(y)$ to $S_{xy}p(x)$ for $S_{xy}=F'A$.
+
+Likewise $V(a+t+u)$ projects isomorphically onto each two-position
+sum space along the remaining position. In particular it projects
+isomorphically onto $V(a)$. For the lift of $p(a)$ its projections to
+$V(t)$ and $V(u)$ are $T_{at}p(t)$ and $T_{au}p(u)$, by first projecting
+to $V(a+t)$ and $V(a+u)$. Their sum is its projection to $V(t+u)$
+along $V(a)$. Hence
+\[
+        T_{a,t+u}p(t+u)=T_{at}p(t)+T_{au}p(u),\qquad
+        S_{at}T_{at}p(t)=p(t).
+\]
+Put $Q(z)=T_{az}U(z)$. The two columns
+\begin{equation}\label{eq:twoerrors}
+                Q(t+u)-Q(t)-Q(u),\qquad U(t)-S_{at}Q(t)
+\end{equation}
+are consequently represented in the field on the prefix at
+budget $\pol(Z_0b)$. To see this, substitute for $U(t+u)$ and
+solve by minors with the prefix positions adjoined as in
+\eqref{eq:minor}. The sample length and threshold obey the stated
+bounds. The existence of these expressions depends only on the prefix
+and $a,t,u$. Fix the prefix and $a$ leaving failure probability at
+most $\tau/1000$ over $t,u$.
+
+\paragraph{Eliminating the prefix.}
+On success choose one representation per row of \eqref{eq:twoerrors}
+and take its coefficients on the $k$ temporary signed lists alone.
+We obtain $4L$ vectors in $\Q^{2Lk}$ per pair, taken zero
+on failures. At four independent uniform pivots $x,y,z,w$ use
+the pairs
+\[
+                   (x+jy,z+jw),\qquad 0\le j<h
+\]
+for $h$ a sufficiently large polynomial in $Z_0$. The pairs
+are pairwise independent uniforms since $h\le p$. By
+\eqref{eq:normalize} and its sampling consequence with
+$\lambda=\tau/(1000\cdot4L\cdot 2L\max(1,k))$, their rows span
+the lists at all but $\tau/1000$ of the pairs except with
+probability at most $\tau/2$, taking $h\ge128/(\tau\lambda^2)$.
+
+Generate $U(x+jy),U(z+jw)$ successively and add their arguments
+at each $j$. Each required pair in a symmetric formula is independent
+uniform, so the probability of any failure is at most
+$18h\delta\le\tau/2$. The three signed lists at each sampled pair
+and its sum thus have representations on $\Gamma$ with budget
+$\pol(Z_0b)$. Indeed each path uses each addition at most once,
+so multiply the denominators over all gates. The logarithmic row
+sums also grow by at most the sum of the gate budgets.
+
+Choose a basis among the sampled coefficient rows on the temporary
+prefix. Express every covered successful row on this basis by
+minors. Each basis row applied to the prefix is given by its
+actual expression \eqref{eq:twoerrors} after subtracting the
+known original core terms. Substituting the generated lists
+eliminates all temporary arguments. Hence both columns of
+\eqref{eq:twoerrors} admit the required expressions on $\Gamma$
+except on at most $\tau/500$ of the pairs. The second column
+depends only on $t$, so the same failure bound holds for existence
+at a single argument. All operations use polynomial budgets.
+This proves \eqref{eq:oriented}.
+\end{proof}

@@ -1,0 +1,422 @@
+\section{Compressing the moving lists}\label{sec:compression}
+
+A subset of $\F$ is dissociated if it has no nontrivial relation
+with coefficients $0,\pm1$. Write $\diss(A)$ for the maximum size
+of a dissociated subset of $A$. A maximal such subset spans $A$
+by signed sums, by testing one additional element.
+
+Consider lists $\Gamma(y)$ of at most $L$ field elements for
+$y\in\F^n$, padded with zeros. The hypothesis we use is that for
+every set $Y$ of inputs and every $z:Y\to\F$,
+\begin{equation}\label{eq:prank}
+        \diss\left(\bigcup_{y\in Y}\Gamma(y)\right)
+          \le R\sum_{\nu\in\{0,1\}^n}|\{z(y)+\nu\cdot y:y\in Y\}|.
+\end{equation}
+We will verify this for the moving spectra in Section~\ref{sec:box}.
+Let $n,L,R\ge1$, $0<\alpha\le1/4$ and
+$X=2^n(n+1)(L+1)(R+1)/\alpha$.
+
+A \emph{packet} assigns a list of fixed length to each input.
+For each coordinate $i$ allow a fixed symmetric set $S_i$ of core
+arguments. With all other coordinates fixed, the addition test for
+a packet $P$ asks for an equality
+\begin{equation}\label{eq:packet}
+              P_i(x+y)=U P_i(x)+V P_i(y)+\sum_{c\in S_i}D_c P_i(c)
+\end{equation}
+with the combined rational matrix of prescribed budget, evaluated
+over $\F$. It may vary, including its denominator, with the test.
+
+\begin{prop}\label{prop:packet}
+Take an integer $m\ge1$ and assume
+$\log p\ge (X(2m+2)^n)^{C\log(2n)}$ for
+a sufficiently large absolute $C$. Under \eqref{eq:prank} one can
+erase lists on at most an $\alpha$ fraction of the inputs,
+replacing them by zeros, and extend the resulting lists by
+appending entries to form a random packet. Its length $L_*$
+and the core sizes satisfy
+\[
+              L_*\le X^C(2m+2)^n,\qquad |S_i|\le2(2m+2)^3.
+\]
+The randomness consists of independent lists of offsets, one
+per axis. Each core uses only the offsets on its own axis.
+Given the offsets on all other axes, for any fixed $x,y$ and
+fixed remaining arguments, the probability that \eqref{eq:packet}
+fails at budget $(X(2m+2)^n)^{C\log(2n)}$ is at most
+\begin{equation}\label{eq:pi}
+                 \pi=(2m+2)^n X^{C n^2}\exp(-m/400).
+\end{equation}
+The initial erasure is deterministic.
+\end{prop}
+
+\subsection{Deletion on difference grids}\label{sec:del}
+
+We recall the deletion argument of \cite[\S10]{H} in a form we
+will use twice. On a product of finite abelian groups take lists,
+and suppose the union on every $h$ by $h$ difference grid in any
+one coordinate has dissociated dimension at most $B$. A grid
+has entry $v_k-u_j$ in cell $(j,k)$. Consider recovery by signed
+sums from all the other cells, each occurrence usable once in
+a sum. While possible erase a nonempty list which in some direction
+fails such recovery with probability greater than $1/2$ when
+prescribed in the first cell. Hold the first row and column
+parameters fixed at any pair with that difference, drawing all
+others independently uniformly. The law depends only on the
+prescribed difference.
+
+Charge each deletion to a witnessing axis. Sample a uniform line
+in that axis and a grid with all parameters independent uniform.
+Mark cells at which the deletion charged to that axis fails
+recovery in this grid at the time of deletion. A repeated index
+cannot be marked since a second copy provides recovery.
+One offending value per mark gives a dissociated set, since a
+signed relation would recover the earliest deleted value from the
+others still present. There are at most $B$ marks. By symmetry their
+expected number is at least $h^2/2$ times the fraction charged to
+the axis. The total erased fraction is at most $2nB/h^2$.
+Afterwards every list has recovery probability at least $1/2$ on
+every axis, with automatic recovery of zero lists.
+
+We begin the proof of Proposition~\ref{prop:packet}. Use
+$l=\lceil 100n2^n R/\alpha\rceil$ and $h=l+1$. In \eqref{eq:prank}
+choose $z$ to be the row parameter, choosing one representation
+for each repeated input. The projected arguments use only the row
+or only the column, so $B=2^n R h$ suffices. This costs fewer than
+$\alpha/4$ of the inputs. Write $\Gamma_0$ for the resulting lists.
+Every target $y$ is now recoverable with probability at least
+$1/2$ in any one coordinate from the lists at
+\begin{equation}\label{eq:randomcross}
+             y_i-u_j,\quad y_i-v_k,\quad y_i-u_j-v_k
+                             \qquad(1\le j,k\le l)
+\end{equation}
+for independent uniform $u_j,v_k$, keeping other coordinates fixed.
+
+\subsection{Two tests on a lifted input}\label{sec:dual}
+
+Take a large absolute constant $C_1$ to be specified, and a prime
+\[
+X^{C_1 n}\le J\le 2X^{C_1 n},\qquad H=\lfloor J/100\rfloor .
+\]
+Write $[m]=\{0,\ldots,m-1\}$. Choose $\omega=(b,c,w_3,w_4,w_5,w_6)$
+independently uniform in $\F^6$. Work on the product of $n$ copies of
+$\F\times[J]^6$, with coordinates $(t_i,a_i)$ representing
+\begin{equation}\label{eq:liftpt}
+y_i=t_i+a_i\cdot\omega .
+\end{equation}
+Assign the list $\Gamma_0(y)$ at this point. A uniform point in this product
+has $y$ uniform independently of $a$ and $\omega$.
+
+Apply Corollary~\ref{cor:cross} to \eqref{eq:randomcross}, using initial
+budget $1+\log(L(l+1)^2)$. There are integers $h_1,h_2$ and a budget $B$
+polynomial in $X$ with the following property. Let $I,K$ be independent lists
+of $h_1,h_2$ independent uniform indices in $[H]$ respectively. Test recovery
+at budget $B$ from the arguments
+\begin{equation}\label{eq:APwitness}
+y_i-u+j b,\qquad y_i-v+k c,\qquad y_i-u-v+j b+k c,
+                                     \quad j\in I,\ k\in K .
+\end{equation}
+For every fixed $y$, except on a fraction at most $X^{O(1)}/J$ of $b,c$, the
+probability of success on independent uniform $u,v,I,K$ is at least $1/100$.
+The polynomial estimates here are independent of $C_1$. We take $C_1$ large
+enough to meet the lower bounds on $H$ in that corollary, and $\log p$ as in
+Proposition~\ref{prop:packet} with sufficient constant so $H\le p$.
+
+We implement \eqref{eq:APwitness} in two ways on the lifted inputs
+\eqref{eq:liftpt}. In each case the positions in a test are called its
+witnesses, with repetitions allowed. The other $n-1$ coordinates are
+unchanged.
+
+\paragraph{Field test.} Draw independent uniform $u,v$. Independently choose
+vectors $\beta,\gamma$ by drawing each entry uniformly in the integers of the
+interval
+\[
+[J/3+(a_i)_m/3,\ J/3+(a_i)_m/3+J/100],\qquad 1\le m\le6 .
+\]
+Use the respective grid labels
+\begin{equation}\label{eq:fwitness}
+\beta+j e_1,\qquad\gamma+k e_2,\qquad
+                       \beta+\gamma-a_i+j e_1+k e_2.
+\end{equation}
+They lie in $[J]^6$ and determine the base arguments in \eqref{eq:liftpt}
+uniquely by \eqref{eq:APwitness}. At any fixed lifted point and $\omega$, each
+individual witness has marginal law bounded by an absolute constant times
+uniform in $\F\times[J]^6$. In fact the labels are spread by either of the
+vectors, and the field arguments are uniform independently of the labels
+conditional on the indices. The success of \eqref{eq:APwitness} before any
+further deletions depends only on the physical $y$ and the field steps $b,c$
+through its conditional success probability.
+
+\paragraph{Local test.} Keep $t_i$ unchanged throughout. For each of $U,V$
+draw independently in each entry a uniform integer from $[J/10,J/5]$, taking
+it with a positive sign if $(a_i)_m\ge J/2$, and a negative sign otherwise.
+Take $u=U\cdot\omega,v=V\cdot\omega$ and the labels
+\begin{equation}\label{eq:lwitness}
+a_i-U+j e_1,\qquad a_i-V+k e_2,\qquad
+                      a_i-U-V+j e_1+k e_2.
+\end{equation}
+Again they lie in $[J]^6$. At any fixed lifted point and $\omega$ each
+individual witness has marginal law bounded by an absolute constant times
+uniform in $[J]^6$ with the base fixed.
+
+At a random lifted point with random $\omega$, the local test has conditional
+success probability at least $1/200$ except on a fraction at most
+$X^{O(1)}/J$. To see this, condition on $y,a,b,c$ and write $f(u,v)$ for the
+success probability in \eqref{eq:APwitness} over the indices. The four
+remaining entries of $\omega$ are still independent uniform. Put $\mu=\E_{u,v}
+f(u,v)$ for uniform $u,v$. We have
+\begin{equation}\label{eq:localvar}
+\E_{w_3,\ldots,w_6}
+            \left|\E_{U,V} f(U\cdot\omega,V\cdot\omega)-\mu\right|^2
+                                      \le C_2/J.
+\end{equation}
+Indeed after expanding with two independent pairs of coefficient vectors, the
+four arguments are jointly uniform except for choices of vectors for which
+their last four entries form a singular matrix. The latter choices have
+probability $O(1/J)$ by the degree-four determinant bound on the product of
+sets of size at least $J/11$ in the field. Equivalently each row has
+probability $O(1/J)$ to lie in a given proper subspace, by fixing all but one
+entry. This proves \eqref{eq:localvar}, and the claimed estimate follows from
+the bound on exceptions to $\mu\ge1/100$.
+
+\subsection{Retaining both tests at once}
+
+Fix $\omega$ so the set $E$ of lifted points where either conditional
+probability is below $1/200$ in any direction has measure at most $X^{C_3}/J$.
+The constant $C_3$ can be taken independently of $C_1$. Write $T_{i,1}$ for
+averaging only the grid label $a_i$ and $T_{i,2}$ for averaging $(t_i,a_i)$,
+with $T_{i,0}$ the identity. These are commuting projections, with
+$T_{i,j}T_{i,k}=T_{i,\max(j,k)}$. For $\sigma\in\{0,1,2\}^n$ put
+$T_\sigma=\prod_i T_{i,\sigma_i}$ and $|\sigma|=\sum_i\sigma_i$. For
+$\theta=X^{-C_4}$ erase all lists in
+\[
+E_*=\bigcup_\sigma\{T_\sigma 1_E\ge\theta^{|\sigma|}\}.
+\]
+This contains $E$ and has measure at most $3^n\theta^{-2n}X^{C_3}/J$. At any
+retained point and for $k=1,2$,
+\begin{equation}\label{eq:tera}
+T_{i,k}1_{E_*}\le 3^n\theta.
+\end{equation}
+For $\sigma_i\ge k$ the event in the union is unchanged on the corresponding
+fibre and fails there. For $\sigma_i<k$ apply Markov's inequality to $T_\sigma
+1_E$ on that fibre, since the larger averaging operator increases the exponent
+by at least one in the test at the retained point.
+
+Take $C_4$ sufficiently large to make the sum over the at most
+$h_1+h_2+h_1h_2$ witnesses of the bounds in \eqref{eq:tera} times the absolute
+marginal constant at most $1/400$. Then take $C_1$ sufficiently large so
+$\Pr(E_*)\le\alpha/4$. These choices are consistent since $3^n\le X^2$ and the
+witness counts are polynomial independently of $C_1$. Denote the final lists
+by $\Lambda(t,a)$. For every lifted point and axis, both recovery tests now
+succeed with probability at least $1/400$ using just the final lists. On a
+retained point use the event of previous success with all witnesses retained.
+An erased output is zero, requiring no witnesses. This uniform assertion is
+used with arbitrary fixed values of the other coordinates.
+
+\subsection{One basis for all the labels at a base}\label{sec:onebasis}
+
+Fix the base $t\in\F^n$. The grid of labels at this base is
+$G^n$, where $G=\mathbb F_J^6$, and we use the lists $\Lambda(t,a)$.
+We need a short list of generators, of length polynomial in $X$.
+We first consider one axis at a time.
+
+\paragraph{A presentation on each line.}
+Hold all other physical inputs fixed. Before the lifted erasure, each
+of the $J^6$ label outputs on the line has its list $\Gamma_0$.
+To generate these lists, take a list $A$ beginning with zero and followed
+by $r_0+1$ blocks of $2l$ independent uniform offsets in $\F$. Put
+\[
+    r_0=\lceil C_5 X^3\rceil,\qquad
+    \ell=1+2l(r_0+1),\qquad E=A+A-A.
+\]
+At an addition $u+v$ with specified offset $c\in A$, use row $-u$,
+column $v+c$ in a difference grid with all other rows $c-c_k$ and
+columns $c_j$ from the two halves of a block avoiding the specified
+index. The other cells are $u+c_j,v+c_k,c_j+c_k-c$.
+By \eqref{eq:randomcross}, for $u,v$ fixed, failure of recovery by
+signed sums in all blocks has probability at most $2^{-r_0}$, even
+conditional on the designated offset.
+
+Use $O(\log(3J))$ binary additions to compute $t_i+a_i\cdot\omega$
+from $0,t_i,\omega_1,\ldots,\omega_6$ for each label. Require success
+at every gate and every offset in $A$. The union bound is
+$J^6 O(\log(3J))\,\ell\,2^{-r_0}<1$ for sufficiently large $C_5$,
+which need only grow polynomially with $1+C_1$. Fix successful offsets
+on this line. Substitution expresses every output by an integer row
+on the lists at
+\[
+             \big(\{0,t_i,\omega_1,\ldots,\omega_6\}\cup E\big)+A
+\]
+of absolute sum at most $(1+L(l+1)^2)^{O(\log(3J))}$.
+Indeed a term using $E$ has zero offset and needs no further work.
+Replace the final rows of erased labels by zero. Choose a rational basis
+among these final rows. There are at most $r=L\ell(8+\ell^3)$ of them.
+A minor solve now gives expressions on at most $r$ final entries
+of budget $b_0=\pol(X)$, valid over $\F$ since the nonzero
+denominator is smaller than $p$. Enlarge $b_0$ to cover the local
+recovery test as well.
+
+\paragraph{Sampling from a given presentation.}
+Let $w=h_1+h_2+h_1h_2$ and let $C_7$ be the absolute marginal
+bound for a witness in \eqref{eq:lwitness}. Put
+\[
+ \begin{aligned}
+   \tau&=(400 C_7 w)^{-1},&
+   h_0&=\lceil4 n^2 rL/\tau\rceil,&
+   K_0&=\lceil2^n R(n+1)^6(nh_0+1)\rceil,\\
+   D&=2K_0,&
+   h&=\lceil16n^2rL D^2/\tau\rceil,&
+   K_2&=\lceil2^nR(n+1)^6(nh+1)^2\rceil .
+ \end{aligned}
+\]
+All these parameters are polynomial in $X$. Choose $C_1$ large
+enough also to ensure $J\ge h$, possible by the dependence on
+$C_1$ above.
+
+On a slice in any nonempty set of axes, take a grid of side $h_0$
+with shared direction as in Lemma~\ref{lem:grid}.
+Its field entries have dissociated dimension at most $K_0$. Indeed
+take $z=0$ in \eqref{eq:prank}. For fixed $\nu$, the contribution
+of the varying labels to the six coefficient sums modulo $J$ depends
+only on $\sum_i\nu_i j_i$, where $j_i$ is the index in $[h_0]$.
+This gives at most $nh_0+1$ choices, each with at most $(n+1)^6$
+lifts to the six sums of integer representatives.
+On a product of two grids of side $h$ on disjoint blocks of axes,
+with separate directions, the same calculation gives $K_2$
+by using two sums.
+
+Suppose all entries on the slice have rational field expressions
+of budget $b\ge b_0+2$ on $N\le X^{C_8}$ generators for some fixed
+absolute $C_8$. We show that with probability at least $3/4$ a
+uniform grid of side $h$ with one shared direction supplies a list
+of at most $D$ entries expressing every entry of the slice at
+budget $X^{C_9} b$. Here $C_9$ depends only on $C_8$ and the
+fixed polynomial bounds, and $\log p\ge X^{C_9}b$ suffices.
+
+Represent the entries by their rows in $\Q^N$. Take the quotient by
+the span of all integral rows of absolute sum at most $\exp(X^{C_{10}}b)$
+vanishing on the generators in $\F$. With $C_{10}$ large enough the
+one-axis expressions, all successful local tests, and all signed
+relations on at most $K_0+1$ occurrences hold in the quotient.
+Indeed substituting the rows and multiplying their denominators
+uses at most $2+r+wL+K_0$ occurrences in each identity. Consequently
+on each grid of side $h_0$ a maximal dissociated subset spans the
+images of all entries. On each coordinate line the rank is at most
+$r$. A functional nonzero on an entry must be nonzero on some
+witness in every successful local test from that entry, giving
+support at a fraction at least $\tau$ of the positions of the line.
+
+Extend scalars to $\R$ and apply Lemma~\ref{lem:grid} at $h_0$.
+The total rank $d$ of the represented entries in the quotient is
+at most $D$. At $h$, the estimate in its proof gives
+\[
+   \E\big[d-\operatorname{rank}(\text{sample})\big]
+                    \le n\sqrt{rL/(\tau h)}\,d\le 1/4 ,
+\]
+by taking the projection off the sampled span of the scaled
+vectors, whose rank cannot exceed that of the original sample.
+Thus the sample contains a basis with probability at least $3/4$.
+Choose such a basis and adjoin a basis selected from the integral
+relations killed in the quotient. A maximal minor expresses every
+entry on this combined list, with log denominator and log numerator
+sums at most
+\[
+                     O((N+1)(X^{C_{10}}b+\log(2N))).
+\]
+All denominators are nonzero in $\F$ for the stated size bound.
+Discarding the rows vanishing on the field generators proves the
+claim for a sufficiently large $C_9$.
+
+\paragraph{Balanced combination.}
+We obtain the preceding sampling conclusion on all slices
+by induction on the number of varying axes, with one fixed
+$C_8$. Put $M_*=\lceil10+10n\log J\rceil$ and take $C_8$
+large enough to cover both $r$ and $M_*^2 K_2$ by $X^{C_8}$.
+For one axis we already have the required initial presentation.
+
+Split a larger set of $m'$ axes into two nonempty blocks of size at
+most $\lceil m'/2\rceil$. Suppose each block has the sampling
+conclusion with budget $b_*\ge b_0+2$. Take $M_*$ independent
+grids on the first block. For each fixed value of the complementary
+arguments the probability none works is at most $4^{-M_*}$.
+Since $J^{6n}4^{-M_*}<1$, fix a family covering every such choice.
+Do the same on the second block. Express each target using at most
+$D$ entries on a first-block grid, then each of those on a
+second-block grid which may depend on it. This gives a row on the
+union of the $M_*^2$ product grids with log denominator at most
+$(D+1)b_*$ and log absolute sum at most $2b_*$. Use a maximal
+dissociated set on each product grid for signed representations.
+This gives a presentation on at most $M_*^2K_2$ generators of
+budget
+\[
+                       b=(D+2)b_*+\log(2K_2) .
+\]
+The sampling claim now applies on the combined slice, using one
+fresh direction after fixing the presentation.
+Each level multiplies the budget by at most a fixed power of $X$.
+There are at most $1+\lceil\log_2 n\rceil$ levels, so the final
+budget and the required lower bound on $\log p$ are at most
+$X^{O(\log(2n))}$. This holds for arbitrary fixed base $t$.
+
+Choose separately at each base such a list of representatives, padding with
+zeros. A fixed label $a^*$ with the property
+\[
+\Pr_t\big(\Lambda(t,a^*)\ne\Gamma(t+(a_i^*\cdot\omega)_i)\big)
+                                                       \le\alpha/2
+\]
+exists by averaging the two deletion losses. Prefix the lists of
+representatives with $\Lambda(t,a^*)$ and denote the enlarged list by $B(t)$.
+The length $L_0$ is at most $L+D$, and every nonzero entry has a specified
+label on the same grid. The representations of the whole grid remain
+available. Put $\rho_i=-a_i^*\cdot\omega$.
+
+\subsection{The final offsets}
+
+On each axis take an indexed list $D_i$ consisting of zero then $2m+1$
+independent uniform field elements, independently across axes. Use the packet
+\[
+P(t)=\big(B(t+\rho+d)\big)_{d\in\prod_iD_i},
+\]
+listing the all-zero offsets first. Take $S_i=\pm(D_i+D_i-D_i)$. The first $L$
+entries have the asserted deletion property. The length is $L_0(2m+2)^n$. The
+core size is at most $2(2m+2)^3$.
+
+Fix a free axis $i$ and all other arguments independently of $D_i$, including
+their offsets. Fix also $x,y$. For a given output offset $d\in D_i$ on axis
+$i$, condition on its value, using its index even in case of repetitions. At
+any target label $a$ in that output block the physical $i$-coordinate is
+\[
+x+y+\rho_i+d+a_i\cdot\omega.
+\]
+Use $m$ disjoint pairs $d',d''$ of the independent offset indices, avoiding
+the designated index. In each attempt draw independent labels $\beta,\gamma$
+and indices as in the field test. The three types of witnesses
+\eqref{eq:fwitness} are taken with base coordinates
+\[
+x+\rho_i+d',\qquad y+\rho_i+d'',\qquad
+                         \rho_i+d'+d''-d .
+\]
+Indeed these give \eqref{eq:APwitness} with
+\[
+u=y+d-d'+(a_i-\beta)\cdot\omega,\qquad
+       v=x+d-d''+(a_i-\gamma)\cdot\omega .
+\]
+The two arguments are independently uniform even given the labels and indices.
+All coordinates other than $i$ remain fixed. The field test on the retained
+lists therefore gives success probability at least $1/400$ per attempt. For
+this fixed target the attempts are independent conditional on the specified
+data. All witness lists can be supplied by Section~\ref{sec:onebasis} on their
+respective grids. Those bases occur in the input blocks of the packet at $x,y$
+or at the core $d'+d''-d$ with zero offset on coordinate $i$.
+
+Consequently failure to represent a given target list by this method has
+probability at most $\exp(-m/400)$ over the offsets. This assertion concerns
+existence of a recovery, so the extra random labels and indices can be
+forgotten.
+Given offsets on all other axes we only need to take a union
+bound over at most $(2m+2)^n J^{6n}$ targets. This proves
+\eqref{eq:pi}. For each represented output entry at most
+$h_1+h_2+h_1h_2$ witness lists are required, supplied with
+budget $X^{O(\log(2n))}$ by Section~\ref{sec:onebasis}. Multiplying the
+denominators over witnesses and then over at most $L_*$
+outputs gives one denominator for the test. Its logarithm and
+the log row sums are at most $(X(2m+2)^n)^{O(\log(2n))}$.
+This proves Proposition~\ref{prop:packet}. \hfill$\square$

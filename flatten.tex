@@ -1,0 +1,222 @@
+\section{Flattening all degrees in one step}\label{sec:flatten}
+
+We need one restriction for an entire family of multilinear
+polynomials. A shift of the origin changes the lower coefficients.
+We approximate the coefficients at the eventual origin, using a
+weight whose average over the step is almost independent of that
+origin. Set $X=\prod_{i=1}^n[N_i]$ with $N\le N_i<2N$ and $n\ge1$.
+
+\begin{lemma}\label{lem:flatten}
+Let $P$ range over at most $L\ge1$ real multilinear polynomials on
+$X$. Let $D\subseteq X$ have density $\delta>0$.
+Put $t=2^n\lceil L\rceil$, $d=n+1$ and $E=2^{C d}(t+1)^C$
+for a sufficiently large absolute constant $C$.
+If $W$ is an integer with
+\[
+                \log W\ge E+\log(1/\delta),\qquad N\ge W^E,
+\]
+there are an integer $1\le e\le\sqrt N$ and a box inside $X$
+of common step $e$ and side $2W-1$ on which every
+$\|eP(x)\|\le W^{-6}$. Its density of $D$ is at least
+$\delta/2^{n+5}$.
+\end{lemma}
+
+\subsection{Inverse estimates}
+
+We record two estimates, including their dependence on the degree.
+The first starts from the top coefficient estimate in \cite[Lemma 8.2]{H}.
+The second uses its elementary linear return argument.
+
+\begin{lemma}\label{lem:coeff}
+There are constants $C_h=2^{O(h)}$ and $C'_n=2^{O(n)}$
+with the following properties for $0<\eta\le1/2$.
+\begin{enumerate}
+\item Suppose $B\ge\eta^{-C_h}$ and
+$\left|\E_{1\le u\le B}\ee(\sum_{j=0}^h a_j u^j)\right|\ge\eta$,
+where $h\ge1$. Some $1\le l\le\eta^{-C_h}$ satisfies
+$\|la_j\|\le\eta^{-C_h}B^{-j}$ for $1\le j\le h$.
+\item Write $x^S=\prod_{i\in S}x_i$. Let $0<\rho\le\eta^{C'_n}$
+and $N\ge\eta^{-C'_n}$. If $\|\sum_{S\subseteq[n]}a_S x^S\|\le\rho$
+on a subset of $X$ of density at least $\eta$, some
+$1\le l\le\eta^{-C'_n}$ satisfies
+$\|l a_S\|\le\eta^{-C'_n}\rho N^{-|S|}$ simultaneously.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For the first assertion, the cited estimate gives
+$l_0\le H=(4/\eta)^{2^{4h}}$ with $\|l_0a_h\|\le HB^{-h}$.
+This suffices when $h=1$. Otherwise write $a_h=v/l_0+\theta$
+with $v$ an integer and $|\theta|\le H B^{-h}$.
+Split the interval into residues modulo $l_0$ and divide each
+residue into segments of lengths between $B/H^{10}$ and
+$3B/H^{10}$. This is possible for the size bound above.
+The rational part of the top term is constant modulo one on each
+segment and the residual variation is at most $3hH^{-8}$.
+
+Consequently on at least one segment the lower polynomial gives
+an exponential average of magnitude at least $\eta/2$.
+Parametrize the segment by $v'+l_0 u$ with $1\le u\le B'$,
+$|v'|\le2B$. Induction supplies a multiplier $l'$ for its
+transformed coefficients $b_j$ of degrees $1$ to $h-1$.
+For $1\le i<h$, inversion gives
+\[
+ l'l_0^{h-1}a_i
+       =\sum_{j=i}^{h-1}\binom ji(-v')^{j-i}l_0^{h-1-j}l'b_j .
+\]
+Scaling the distance to the nearest integer by $B^i$
+now gives at most $h4^hH^{11h}(2/\eta)^{C_{h-1}}$.
+The multiplier also works for the top degree since $h\ge2$.
+The length needed for induction is ensured by
+$B\ge H^{10}(2/\eta)^{C_{h-1}}$. Taking
+$C_h=2C_{h-1}+2^{C(h+1)}$ with sufficiently large absolute
+$C$ suffices.
+
+For the second assertion the zero-variable case is immediate.
+Write the polynomial as $B_1(x')u+B_0(x')$ in its last variable.
+At least an $\eta/2$ fraction of fibres have at least $\eta/2$
+of their values within $\rho$ of an integer.
+On each such fibre the linear return estimate in \cite[\S8]{H}
+gives $1\le l_0\le4/\eta$ with
+\[
+ \|l_0 B_1(x')\|\le256\eta^{-2}\rho/N,\qquad
+ \|l_0 B_0(x')\|\le600\eta^{-2}\rho.
+\]
+The second bound uses one good value $u<2N$.
+Some common $l_0$ works on a set of density at least $\eta^2/8$.
+
+Apply induction separately to $l_0B_1$ and $l_0B_0$, then multiply
+$l_0$ by both resulting multipliers. The loss is at most
+$600\eta^{-2}(8/\eta^2)^{2C'_{n-1}}$ in the coefficient estimates
+after extracting $\rho N^{-|S|}$. Thus
+$C'_n=20(C'_{n-1}+10)$ with $C'_0=1$ suffices, also for
+the successive size requirements.
+\end{proof}
+
+\subsection{Clearing short frequencies}
+
+\begin{proof}[Proof of Lemma~\ref{lem:flatten}]
+For each $P$ and $S\subseteq[n]$ let
+$P_S(x)=[z^S]P(x+z)$. Make a list $P_i$ of these multilinear
+polynomials, giving each the exponent $k_i=|S|+1$. Pad to $t$ entries
+with zeros. Write $p_{b,k}(x)=\sum_{i:k_i=k} b_i P_i(x)$.
+Set
+\[
+ m=100dt,\qquad\eta=W^{-m},\qquad B_*=W^{4m}.
+\]
+We select integers $D_0,B\ge1$, $D_0B\le\sqrt N$, so that for every
+$b\in[-B_*,B_*]^t\cap\Z^t$ the phase
+\[
+                        \sum_{k=1}^d(D_0 u)^k p_{b,k}(x)
+\]
+is either within $\eta$ of an integer for every $x,1\le u\le B$,
+or has exponential average in $u$ of absolute value at most $2\eta$
+in mean over $x$.
+
+Here is the inverse implication used in this selection. For an
+absolute choice $C_2=2^{O(d)}$, suppose $B\ge\eta^{-C_2}$
+and the stated mean of absolute values exceeds $2\eta$.
+Then for some $1\le l\le\eta^{-C_2}$ we have uniformly in $x,k$
+
+\begin{equation}\label{eq:inverse}
+            \|lD_0^k p_{b,k}(x)\|\le\eta^{-C_2}B^{-k}.
+\end{equation}
+Indeed a fraction greater than $\eta$ of the points have absolute
+average above $\eta$. By Lemma~\ref{lem:coeff}(1) a common multiplier
+$l_0\le\eta^{-C_d}$ works on a fraction at least $\eta^{C_d+1}$.
+For each of the $d$ coefficients apply part (2) to
+$l_0D_0^k p_{b,k}$ with tolerance $\eta^{-C_d}B^{-k}$
+and density $\eta^{C_d+1}$. Multiply $l_0$ by the resulting $d$
+multipliers. The factor $N^{-|S|}$ in each coefficient bound
+allows evaluation everywhere at a further cost of at most $3^n$,
+since the coordinates are below $2N$. This proves \eqref{eq:inverse}
+with $C_2$ of the indicated size. We take it large enough to cover
+the hypotheses of both applications.
+
+Start with $D_0=1$, $B=\lfloor\sqrt N\rfloor$ and an empty
+rationally independent list of short frequencies. Maintain
+\begin{equation}\label{eq:span}
+            \|D_0^k p_{b,k}(x)\|\le(\eta/d) B^{-k}
+\end{equation}
+for all short frequencies in its rational span and all $x,k$.
+If a short frequency outside that span fails the required average
+bound, take $l$ from \eqref{eq:inverse} and add the frequency to
+the list. By Cramer's rule applied to a nonsingular minor, one
+positive $\Delta\le J=(tB_*)^t$ makes every $\Delta b$ in the
+enlarged span, for short $b$, an integer combination of list
+elements with coefficients bounded by $J$.
+
+Replace $D_0$ by $D_0l\Delta$ and $B$ by $\lfloor B/F\rfloor$,
+where $F=\lceil(2dtJ/\eta)^{10(C_2+1)}\rceil$ is fixed.
+For the new and old list elements,
+$\|lD_0^k p_{b,k}(x)\|\le\eta^{-2C_2}B^{-k}$ before this update.
+For arbitrary short $b$ in their span the new bound is therefore
+\[
+        (l\Delta)^{k-1}tJ\eta^{-2C_2}B^{-k}
+                    \le (\eta/d)(B/F)^{-k}.
+\]
+This verifies \eqref{eq:span}. We have $F\ge l\Delta$ and at most
+$t$ updates. The length remains at least
+$\sqrt N/(2(2F)^t)\ge\eta^{-C_2}$ because
+\[
+        t\log(2F)+C_2\log(1/\eta)
+                   \le 2^{O(d)}(t+1)^{O(1)}\log W .
+\]
+Increasing the absolute constant in $E$ covers the last inequality
+including the floors. This finishes the selection.
+
+\subsubsection*{A stable weight}
+Choose $1\le u\le B$ uniformly and put $e=D_0u$.
+For $\omega_j=W^{-8-4j}$ and
+$\psi_\omega(\theta)=\max(0,1-\|\theta\|/\omega)$ define
+\[
+         K_e(x)=\prod_{P,S}
+              \psi_{\omega_{|S|}}\big(e^{|S|+1}P_S(x)\big)^m.
+\]
+The triangular function is a normalized convolution of an
+interval with its reflection. Its Fourier coefficients are
+nonnegative, sum to one and are at most $1/(\omega b^2)$ at
+nonzero integer $b$. The $m$th power corresponds to adding $m$
+independent samples of that coefficient law.
+
+Thus the coefficient mass outside the cube of short frequencies in
+the expansion in $t$ phases is $O(tm^2/(\omega_nB_*))\le\eta$.
+The mass $c$ of short frequencies in the final rational span is at
+least the constant coefficient, hence at least
+$(2\omega_n/(m+1))^t\ge W^{-m/4}$. By the preceding selection,
+\begin{equation}\label{eq:stableaverage}
+                     \E_x|\E_e K_e(x)-c|\le10\eta .
+\end{equation}
+In fact the exponentials for frequencies in the span are within
+$2\pi\eta$ of one, the short ones outside cost at most $2\eta$
+in mean and the discarded ones cost at most $\eta$.
+The nonnegative coefficient weights allow summation without any
+factor for the number of frequencies.
+
+Use the unnormalized measure with density $K_e(x)$ on independent
+uniform $u,x$. Its mass with $x\in D$ is at least $c\delta-10\eta$.
+Remove centres within $W\sqrt N+1$ of any boundary, at cost at most
+$4nW/\sqrt N\le\eta$. Also remove pairs with a triangular factor
+below $1/W$ before taking powers, at cost at most $\eta$.
+At a remaining pair and an integer vector $z$ with $|z_i|\le W$,
+\[
+    e^{|S|+1}P_S(x+ez)
+       =\sum_{T\supseteq S} z^{T\setminus S} e^{|T|+1}P_T(x).
+\]
+The phase changes by at most $\omega_{|S|}((1+W^{-3})^n-1)$ modulo
+one. Every triangular factor therefore loses at most $2nW^{-2}$
+of its value. By the size of $W$ we get $K_e(x+ez)\ge K_e(x)/2$.
+The formula for $S=\varnothing$ gives $\|eP(x+ez)\|\le W^{-6}$.
+
+Call one of the remaining pairs bad if $x\in D$ and the
+density of $D$ in $x+e\{1-W,\ldots,W-1\}^n$ is below
+$\beta=\delta/2^{n+5}$. Average over $z\in[W]^n$, change variables
+to $x'=x+ez$, and use $K_e(x)\le2K_e(x')$.
+For fixed $x',e$, if there is one bad preimage then all bad
+preimages are points of $D$ in its displayed box.
+There are at most $\beta(2W-1)^n$ such choices of $z$.
+By \eqref{eq:stableaverage} the bad mass is at most
+$2^{n+1}\beta(c+10\eta)$. As $\delta\ge W^{-1}$ and
+$c\ge W^{-m/4}$ some retained pair with $x\in D$ is not bad.
+Its box proves the lemma.
+\end{proof}
